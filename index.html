@@ -1,848 +1,129 @@
-```html
-<!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moreno Diesel | Rescate Carretero 24/7 y Mecánica Diésel Pesada</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Barlow Condensed', 'sans-serif'],
-                    },
-                    colors: {
-                        asphalt: '#0B0B0B',
-                        carbon: '#121212',
-                        steelDark: '#1C1E22',
-                        steelGray: '#374151',
-                        steelSilver: '#9CA3AF',
-                        dieselYellow: '#FFD100',
-                        dieselGold: '#FACC15',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Industrial Carbon & Grid Background */
-        .bg-industrial-carbon {
-            background-color: #0B0B0B;
-            background-image: 
-                radial-gradient(circle at 80% 20%, rgba(255, 209, 0, 0.08) 0%, transparent 45%),
-                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-            background-size: 100% 100%, 36px 36px, 36px 36px;
-        }
 
-        /* Diagonal Hazard Accent Strip */
-        .hazard-stripe {
-            background: repeating-linear-gradient(
-                -55deg,
-                #FFD100,
-                #FFD100 12px,
-                #0B0B0B 12px,
-                #0B0B0B 24px
-            );
-        }
+RESCATE CARRETERO Y TALLER 24/7 • LOS 365 DÍAS DEL AÑO | Director General: Víctor Moreno Franco
++52 55 8707 7746
+Moreno Diesel
+MORENO DIESEL
+Servicios Especializados
+Inicio Nuestros Servicios Cotizador / Auxilio Flotillas Contacto
+55 8707 7746 
 
-        /* Heavy-Duty Metallic Card */
-        .diesel-card {
-            background: linear-gradient(155deg, #17181C 0%, #0E0F12 100%);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-        }
+RESCATE CARRETERO 24/7 • LOS 365 DÍAS DEL AÑO
+MORENO DIESEL
+“Llegamos hasta donde tú estés para que llegues con bien con los tuyos”
 
-        .diesel-card:hover {
-            border-color: rgba(255, 209, 0, 0.65);
-            transform: translateY(-4px);
-            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.85), 0 0 22px rgba(255, 209, 0, 0.14);
-        }
+Especialistas en auxilio vial inmediato, diagnóstico electrónico por escáner (ECM), reparación de motores diésel, sistemas de emisiones y frenos neumáticos. Atención continua las 24 horas, todo el año.
 
-        /* Metallic Text Gradient */
-        .text-metallic {
-            background: linear-gradient(180deg, #FFFFFF 0%, #D1D5DB 55%, #9CA3AF 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+Director General: Víctor Moreno Franco
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0B0B0B;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #374151;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #FFD100;
-        }
-    </style>
-</head>
-<body class="bg-asphalt text-gray-100 font-sans antialiased selection:bg-dieselYellow selection:text-asphalt">
+Auxilio Inmediato 24/7 Cotizar Servicio
+Principal: +52 55 8707 7746 WA Business: 56 3434 0560
+Moreno Diesel
+Servicios Especializados
+“Llegamos hasta donde tú estés para que llegues con bien con los tuyos”
 
-    <!-- Top Emergency 24/7 Dispatch Bar -->
-    <div class="bg-carbon border-b border-dieselYellow/30 text-xs sm:text-sm py-2 px-4">
-        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
-            <div class="flex items-center gap-3 text-gray-300">
-                <span class="inline-flex items-center gap-2 font-bold tracking-wider uppercase text-dieselYellow">
-                    <span class="w-2.5 h-2.5 rounded-full bg-dieselYellow animate-ping"></span>
-                    RESCATE CARRETERO Y TALLER 24/7 • LOS 365 DÍAS DEL AÑO
-                </span>
-                <span class="hidden lg:inline text-gray-600">|</span>
-                <span class="hidden lg:inline text-gray-400">Dominio oficial: <strong class="text-white">morenodiesel.com.mx</strong></span>
-            </div>
-            <div class="flex items-center gap-4">
-                <a href="tel:+525587077746" class="text-white hover:text-dieselYellow font-extrabold tracking-wide transition flex items-center gap-2">
-                    <i class="fa-solid fa-phone-volume text-dieselYellow"></i>
-                    <span>CONTACTO: +52 55 8707 7746</span>
-                </a>
-            </div>
-        </div>
-    </div>
+Horario 24 HRS / 365 DÍAS
+Cobertura TALLER + CARRETERA
+Diagnóstico ESCÁNER ECM
+Atención Inmediata
+Respuesta rápida 24/7
 
-    <!-- Sticky Navigation Header -->
-    <header class="sticky top-0 z-50 bg-asphalt/95 backdrop-blur-md border-b border-white/10 shadow-2xl">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20 sm:h-24">
-                
-                <!-- Brand Logo Emblem (SVG inspired by official emblem + easy image replacement comment) -->
-                <!-- NOTA: Si deseas usar tu archivo JPG/PNG directamente en tu servidor, reemplaza el bloque <svg> por: <img src="logo-moreno-diesel.png" alt="Moreno Diesel" class="h-14 w-auto"> -->
-                <a href="#inicio" class="flex items-center gap-3.5 group">
-                    <div class="relative w-14 h-14 sm:w-16 sm:h-16 shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform">
-            <img src="179786459632.png">
-                            
-                        
-                    </div>
-                    <div>
-                        <div class="font-display font-black italic text-3xl sm:text-4xl tracking-wide uppercase leading-none">
-                            <span class="text-metallic">MORENO</span> <span class="text-dieselYellow">DIESEL</span>
-                        </div>
-                        <div class="inline-flex items-center gap-1.5 mt-1 px-2 py-0.5 rounded bg-dieselYellow/15 border border-dieselYellow/40">
-                            <span class="text-[10px] sm:text-xs font-extrabold tracking-widest text-dieselYellow uppercase">
-                                Rescate Carretero 24/7
-                            </span>
-                        </div>
-                    </div>
-                </a>
+En Toda la Carretera
+Unidades móviles en ruta
 
-                <!-- Desktop Navigation -->
-                <nav class="hidden lg:flex items-center gap-7 text-sm font-bold tracking-wider uppercase">
-                    <a href="#inicio" class="text-gray-300 hover:text-dieselYellow transition">Inicio</a>
-                    <a href="#servicios" class="text-gray-300 hover:text-dieselYellow transition">Nuestros Servicios</a>
-                    <a href="#cotizador" class="text-gray-300 hover:text-dieselYellow transition">Cotizador / Auxilio</a>
-                    <a href="#flotillas" class="text-gray-300 hover:text-dieselYellow transition">Flotillas</a>
-                    <a href="#contacto" class="text-gray-300 hover:text-dieselYellow transition">Contacto</a>
-                </nav>
+Servicio Profesional
+Técnicos certificados diésel
 
-                <!-- Emergency Call CTA & Mobile Menu Button -->
-                <div class="flex items-center gap-3">
-                    <a href="tel:+525587077746" class="hidden sm:inline-flex items-center gap-2.5 bg-dieselYellow hover:bg-dieselGold text-asphalt font-display font-black uppercase tracking-wider px-5 py-2.5 rounded-lg shadow-lg shadow-dieselYellow/25 transition transform hover:-translate-y-0.5 text-lg">
-                        <i class="fa-solid fa-phone-volume"></i>
-                        <span>55 8707 7746 5634440560</span>
-                    </a>
-                    <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-lg bg-steelDark border border-white/15 text-dieselYellow hover:bg-dieselYellow hover:text-asphalt transition">
-                        <i class="fa-solid fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
+Tu Ruta Nuestra Prioridad
+Compromiso con tu carga
 
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-carbon border-b border-dieselYellow/30 px-4 pt-3 pb-6 space-y-2.5">
-            <a href="#inicio" class="mobile-link block py-2.5 px-3 rounded-lg text-base font-bold uppercase tracking-wider text-gray-200 hover:bg-white/5 hover:text-dieselYellow">Inicio</a>
-            <a href="#servicios" class="mobile-link block py-2.5 px-3 rounded-lg text-base font-bold uppercase tracking-wider text-gray-200 hover:bg-white/5 hover:text-dieselYellow">Nuestros Servicios</a>
-            <a href="#cotizador" class="mobile-link block py-2.5 px-3 rounded-lg text-base font-bold uppercase tracking-wider text-gray-200 hover:bg-white/5 hover:text-dieselYellow">Cotizador / Auxilio 24/7</a>
-            <a href="#flotillas" class="mobile-link block py-2.5 px-3 rounded-lg text-base font-bold uppercase tracking-wider text-gray-200 hover:bg-white/5 hover:text-dieselYellow">Flotillas</a>
-            <a href="#contacto" class="mobile-link block py-2.5 px-3 rounded-lg text-base font-bold uppercase tracking-wider text-gray-200 hover:bg-white/5 hover:text-dieselYellow">Contacto</a>
-            <div class="pt-3 grid grid-cols-2 gap-3">
-                <a href="tel:+525587077746" class="flex justify-center items-center gap-2 bg-dieselYellow text-asphalt font-display font-black uppercase tracking-wider py-3 rounded-lg text-base">
-                    <i class="fa-solid fa-phone"></i> Llamar Ahora
-                </a>
-                <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel,%20necesito%20auxilio%20o%20cotizaci%C3%B3n%20urgente." target="_blank" rel="noopener noreferrer" class="flex justify-center items-center gap-2 bg-emerald-600 text-white font-display font-black uppercase tracking-wider py-3 rounded-lg text-base">
-                    <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp
-                </a>
-            </div>
-        </div>
-    </header>
+Nuestros Servicios
 
-    <!-- Hero Section -->
-    <section id="inicio" class="relative bg-industrial-carbon overflow-hidden border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                
-                <!-- Left Brand & Slogan Column -->
-                <div class="lg:col-span-7 space-y-6">
-                    <!-- 24/7 Badge -->
-                    <div class="inline-flex items-center gap-3 px-4 py-2 rounded-lg bg-dieselYellow text-asphalt font-display font-black italic uppercase tracking-wider text-sm sm:text-base shadow-lg shadow-dieselYellow/20">
-                        <i class="fa-solid fa-stopwatch text-lg"></i>
-                        <span>RESCATE CARRETERO 24/7 • LOS 365 DÍAS DEL AÑO</span>
-                    </div>
+Especialidades en Mecánica Diésel Pesada
+Soluciones integrales en taller y carretera disponibles las 24 horas, los 365 días del año.
 
-                    <!-- Main Headline -->
-                    <h1 class="font-display font-black italic text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.95]">
-                        <span class="text-metallic block">MORENO</span>
-                        <span class="text-dieselYellow block">DIESEL</span>
-                    </h1>
+01 // RESCATE 24/7
+Auxilio Vial & Rescate en Carretera
+Atención de emergencias las 24 horas en carretera, autopistas y patios. Unidad móvil equipada con escáner, herramienta neumática y refacciones críticas.
 
-                    <!-- Official Brand Slogan -->
-                    <blockquote class="border-l-4 border-dieselYellow pl-4 sm:pl-5 py-1">
-                        <p class="font-display font-black italic text-2xl sm:text-4xl text-white uppercase tracking-wide">
-                            “Minimizamos el tiempo muerto de tus unidades”
-                        </p>
-                    </blockquote>
+Solicitar Auxilio
+02 // DIAGNÓSTICO ECM
+Diagnóstico Electrónico por Escáner
+Lectura de códigos de falla, pruebas de cilindros, revisión de sensores y programación de parámetros en módulos ECM multimarcas.
 
-                    <p class="text-gray-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-                        Especialistas en auxilio vial inmediato, diagnóstico electrónico por escáner (ECM), reparación de motores diésel, sistemas de emisiones y frenos neumáticos. Atención continua <strong class="text-dieselYellow">las 24 horas, todo el año</strong>.
-                    </p>
+Cotizar
+03 // MOTORES DIÉSEL
+Mantenimiento Preventivo y Correctivo
+Afinaciones, overhaul, inyectores, turbocargadores para Cummins, Detroit, Caterpillar, Mack, International y Volvo.
 
-                    <!-- Action Buttons -->
-                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
-                        <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel,%20solicito%20atenci%C3%B3n%20inmediata%20/%20rescate%20carretero." target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center gap-3 bg-dieselYellow hover:bg-dieselGold text-asphalt font-display font-black uppercase tracking-wider px-7 py-4 rounded-xl text-xl shadow-xl shadow-dieselYellow/25 transition transform hover:-translate-y-0.5">
-                            <i class="fa-brands fa-whatsapp text-2xl"></i>
-                            <span>Auxilio Inmediato 24/7</span>
-                        </a>
-                        <a href="#cotizador" class="inline-flex justify-center items-center gap-2.5 bg-steelDark hover:bg-white/10 text-white border-2 border-dieselYellow/60 font-display font-extrabold uppercase tracking-wider px-7 py-4 rounded-xl text-xl transition">
-                            <i class="fa-solid fa-calculator text-dieselYellow"></i>
-                            <span>Cotizar Servicio</span>
-                        </a>
-                    </div>
+Cotizar
+04 // POST-TRATAMIENTO
+Sistemas de Emisiones (SCR / DPF)
+Solución a derate, regeneración forzada de DPF, diagnóstico de dosificadores de Urea y sensores NOx.
 
-                    <!-- Direct Contact Strip -->
-                    <div class="pt-4 flex flex-wrap items-center gap-4 text-sm sm:text-base">
-                        <div class="flex items-center gap-2.5 bg-carbon border border-dieselYellow/40 px-4 py-2.5 rounded-lg">
-                            <span class="text-gray-400 font-bold uppercase text-xs tracking-wider">Línea Directa 24/7:</span>
-                            <a href="tel:+525634440560" class="font-display font-black text-xl sm:text-2xl text-dieselYellow hover:underline tracking-wider">
-                                +52 563444056p
-                            </a>
-                        </div>
-                    </div>
-                </div>
+Cotizar
+05 // FRENOS Y AIRE
+Frenos, Suspensión y Sistemas de Aire
+Reparación de fugas, válvulas neumáticas, cámaras de frenado, ABS, bolsas de aire y componentes de dirección.
 
-                <!-- Right Brand Emblem & Quick Dispatch Card -->
-                <div class="lg:col-span-5">
-                    <div class="diesel-card rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-2xl border-dieselYellow/40">
-                        <div class="h-2 w-full hazard-stripe absolute top-0 left-0"></div>
-                        
-                        <!-- Hero Brand Crest Display -->
-                        <div class="flex flex-col items-center text-center pt-3 pb-6 border-b border-white/10">
-                            <div class="w-36 h-36 sm:w-44 sm:h-44 mb-3">
-                                <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_10px_25px_rgba(255,209,0,0.28)]" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <!-- Outer Heavy Gear & Yellow Ring -->
-                                    <circle cx="100" cy="100" r="90" fill="#121212" stroke="#FFD100" stroke-width="5"/>
-                                    <circle cx="100" cy="100" r="78" stroke="#9CA3AF" stroke-width="5" stroke-dasharray="14 8"/>
-                                    <circle cx="100" cy="100" r="68" fill="#0B0B0B" stroke="#374151" stroke-width="2"/>
-                                    
-                                    <!-- Left & Right Chrome Pistons -->
-                                    <g transform="rotate(-35 54 62)">
-                                        <rect x="38" y="34" width="32" height="34" rx="4" fill="url(#pistonGrad)" stroke="#0B0B0B" stroke-width="2.5"/>
-                                        <line x1="38" y1="43" x2="70" y2="43" stroke="#1F2937" stroke-width="2.5"/>
-                                        <line x1="38" y1="50" x2="70" y2="50" stroke="#1F2937" stroke-width="2.5"/>
-                                        <rect x="49" y="68" width="10" height="26" fill="#9CA3AF"/>
-                                    </g>
-                                    <g transform="rotate(35 146 62)">
-                                        <rect x="130" y="34" width="32" height="34" rx="4" fill="url(#pistonGrad)" stroke="#0B0B0B" stroke-width="2.5"/>
-                                        <line x1="130" y1="43" x2="162" y2="43" stroke="#1F2937" stroke-width="2.5"/>
-                                        <line x1="130" y1="50" x2="162" y2="50" stroke="#1F2937" stroke-width="2.5"/>
-                                        <rect x="141" y="68" width="10" height="26" fill="#9CA3AF"/>
-                                    </g>
+Cotizar
+¿Unidad Detenida Ahora?
+Despacho de rescate carretero las 24 horas del día.
 
-                                    <!-- Detailed Heavy-Duty Yellow Semi Truck -->
-                                    <path d="M40 124V96C40 88 46 83 54 83H74L84 56C87 49 93 45 101 45H138C144 45 149 50 149 56V124H40Z" fill="#FFD100" stroke="#0B0B0B" stroke-width="3.5"/>
-                                    <!-- Aerodynamic Roof Fairing & Visor -->
-                                    <path d="M84 56L96 45H136V56H84Z" fill="#FACC15" stroke="#0B0B0B" stroke-width="2"/>
-                                    <!-- Cab Windows -->
-                                    <path d="M82 80L89 60H118V80H82Z" fill="#121212" stroke="#0B0B0B" stroke-width="2"/>
-                                    <rect x="123" y="60" width="18" height="20" rx="2" fill="#121212"/>
-                                    <!-- Front Grille -->
-                                    <rect x="45" y="88" width="22" height="30" rx="2" fill="#121212"/>
-                                    <line x1="48" y1="94" x2="64" y2="94" stroke="#D1D5DB" stroke-width="2"/>
-                                    <line x1="48" y1="100" x2="64" y2="100" stroke="#D1D5DB" stroke-width="2"/>
-                                    <line x1="48" y1="106" x2="64" y2="106" stroke="#D1D5DB" stroke-width="2"/>
-                                    <line x1="48" y1="112" x2="64" y2="112" stroke="#D1D5DB" stroke-width="2"/>
-                                    <!-- Front & Tandem Rear Wheels -->
-                                    <circle cx="68" cy="126" r="14" fill="#0B0B0B" stroke="#FFD100" stroke-width="3"/>
-                                    <circle cx="68" cy="126" r="6" fill="#D1D5DB"/>
-                                    <circle cx="122" cy="126" r="13" fill="#0B0B0B" stroke="#FFD100" stroke-width="3"/>
-                                    <circle cx="122" cy="126" r="5" fill="#D1D5DB"/>
-                                    <circle cx="144" cy="126" r="13" fill="#0B0B0B" stroke="#FFD100" stroke-width="3"/>
-                                    <circle cx="144" cy="126" r="5" fill="#D1D5DB"/>
+Despacho Express
+Cotizador Rápido y Solicitud de Rescate
+Envía tu solicitud directamente por WhatsApp al número de Business.
 
-                                    <!-- Typography Plate -->
-                                    <rect x="18" y="136" width="164" height="44" rx="6" fill="#0B0B0B" stroke="#FFD100" stroke-width="3"/>
-                                    <text x="100" y="156" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-weight="900" font-style="italic" font-size="22" letter-spacing="2">MORENO</text>
-                                    <text x="100" y="175" text-anchor="middle" fill="#FFD100" font-family="Barlow Condensed, sans-serif" font-weight="900" font-style="italic" font-size="22" letter-spacing="3">DIESEL</text>
+Tractocamión Camión Rabón / Torton Maquinaria Pesada Flotilla Empresarial
+Resumen de Solicitud
+Tipo de Unidad: Tractocamión
 
-                                    <defs>
-                                        <linearGradient id="pistonGrad" x1="0" y1="0" x2="1" y2="0">
-                                            <stop offset="0%" stop-color="#9CA3AF"/>
-                                            <stop offset="50%" stop-color="#F3F4F6"/>
-                                            <stop offset="100%" stop-color="#6B7280"/>
-                                        </linearGradient>
-                                    </defs>
-                                </svg>
-                            </div>
-                            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-dieselYellow">Ingeniería Pesada & Auxilio Vial</span>
-                        </div>
+WhatsApp Business Llamar: 55 8707 7746
+Soporte Empresarial 24/7/365
 
-                        <!-- Core Operational Highlights -->
-                        <div class="pt-5 space-y-3 text-sm">
-                            <div class="flex items-center justify-between p-3 rounded-xl bg-asphalt border border-white/10">
-                                <span class="text-gray-300 font-medium flex items-center gap-2.5">
-                                    <i class="fa-solid fa-clock text-dieselYellow"></i> Horario de Servicio
-                                </span>
-                                <span class="font-display font-black uppercase text-dieselYellow text-base">24 Horas / 365 Días</span>
-                            </div>
-                            <div class="flex items-center justify-between p-3 rounded-xl bg-asphalt border border-white/10">
-                                <span class="text-gray-300 font-medium flex items-center gap-2.5">
-                                    <i class="fa-solid fa-truck-medical text-dieselYellow"></i> Cobertura
-                                </span>
-                                <span class="font-display font-bold uppercase text-white text-base">Taller y Toda la Carretera</span>
-                            </div>
-                            <div class="flex items-center justify-between p-3 rounded-xl bg-asphalt border border-white/10">
-                                <span class="text-gray-300 font-medium flex items-center gap-2.5">
-                                    <i class="fa-solid fa-laptop-code text-dieselYellow"></i> Diagnóstico
-                                </span>
-                                <span class="font-display font-bold uppercase text-white text-base">Escáner Electrónico ECM</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+Convenios de Mantenimiento para Flotillas
+Planes de mantenimiento preventivo y atención urgente en carretera para empresas transportistas.
 
-        <!-- 4 Official Brand Pillars Bar -->
-        <div class="bg-carbon border-t border-dieselYellow/40">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                    <!-- Pillar 1 -->
-                    <div class="flex items-center gap-3.5 p-3 rounded-xl bg-asphalt/80 border border-white/5">
-                        <div class="w-12 h-12 rounded-xl bg-dieselYellow/15 border border-dieselYellow/40 text-dieselYellow flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-stopwatch text-2xl"></i>
-                        </div>
-                        <div>
-                            <h2 class="font-display font-black uppercase text-white text-lg sm:text-xl leading-tight">Atención Inmediata</h2>
-                            <p class="text-xs text-gray-400">Respuesta rápida 24/7</p>
-                        </div>
-                    </div>
-                    <!-- Pillar 2 -->
-                    <div class="flex items-center gap-3.5 p-3 rounded-xl bg-asphalt/80 border border-white/5">
-                        <div class="w-12 h-12 rounded-xl bg-dieselYellow/15 border border-dieselYellow/40 text-dieselYellow flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-location-dot text-2xl"></i>
-                        </div>
-                        <div>
-                            <h2 class="font-display font-black uppercase text-white text-lg sm:text-xl leading-tight">En Toda la Carretera</h2>
-                            <p class="text-xs text-gray-400">Unidades móviles en ruta</p>
-                        </div>
-                    </div>
-                    <!-- Pillar 3 -->
-                    <div class="flex items-center gap-3.5 p-3 rounded-xl bg-asphalt/80 border border-white/5">
-                        <div class="w-12 h-12 rounded-xl bg-dieselYellow/15 border border-dieselYellow/40 text-dieselYellow flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-gear text-2xl"></i>
-                        </div>
-                        <div>
-                            <h2 class="font-display font-black uppercase text-white text-lg sm:text-xl leading-tight">Servicio Profesional</h2>
-                            <p class="text-xs text-gray-400">Técnicos certificados diésel</p>
-                        </div>
-                    </div>
-                    <!-- Pillar 4 -->
-                    <div class="flex items-center gap-3.5 p-3 rounded-xl bg-asphalt/80 border border-white/5">
-                        <div class="w-12 h-12 rounded-xl bg-dieselYellow/15 border border-dieselYellow/40 text-dieselYellow flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-handshake text-2xl"></i>
-                        </div>
-                        <div>
-                            <h2 class="font-display font-black uppercase text-white text-lg sm:text-xl leading-tight">Tu Ruta Nuestra Prioridad</h2>
-                            <p class="text-xs text-gray-400">Compromiso con tu carga</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+Disponibilidad Total
+Atención prioritaria las 24 horas en taller y ruta.
 
-    <!-- Official 5 Services Section -->
-    <section id="servicios" class="py-20 sm:py-24 bg-carbon border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-                <div>
-                    <div class="inline-block px-3 py-1 rounded bg-dieselYellow text-asphalt font-display font-black uppercase tracking-wider text-sm mb-2">
-                        Nuestros Servicios
-                    </div>
-                    <h2 class="font-display font-black italic text-4xl sm:text-5xl uppercase text-white">
-                        Especialidades en Mecánica Diésel Pesada
-                    </h2>
-                </div>
-                <p class="text-gray-400 max-w-md text-sm sm:text-base">
-                    Soluciones integrales en taller y carretera disponibles las 24 horas, los 365 días del año. Selecciona el servicio que necesitas para cotizarlo al instante.
-                </p>
-            </div>
+Facturación CFDI
+Facturación inmediata y opciones de crédito corporativo.
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                
-                <!-- Service 1 -->
-                <div class="diesel-card rounded-2xl p-7 flex flex-col justify-between group border-dieselYellow/40">
-                    <div>
-                        <div class="flex items-center justify-between mb-5">
-                            <div class="w-14 h-14 rounded-xl bg-dieselYellow text-asphalt flex items-center justify-center shadow-lg shadow-dieselYellow/20">
-                                <i class="fa-solid fa-truck-pickup text-2xl"></i>
-                            </div>
-                            <span class="text-xs font-mono text-dieselYellow font-bold uppercase tracking-wider">01 // RESCATE 24/7</span>
-                        </div>
-                        <h3 class="font-display font-black text-2xl uppercase text-white mb-3">
-                            Auxilio Vial & Servicio de Rescate en Carretera
-                        </h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-5">
-                            Atención de emergencias las 24 horas, los 365 días del año en carretera, autopistas y patios. Acudimos con unidad móvil equipada con escáner, herramienta neumática y refacciones críticas para reactivar tu unidad.
-                        </p>
-                    </div>
-                    <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-                        <span class="text-xs font-bold text-dieselYellow uppercase tracking-wider">Disponible 24/7/365</span>
-                        <button onclick="selectServiceAndScroll('Auxilio Vial & Servicio de Rescate en Carretera')" class="text-sm font-extrabold text-white hover:text-dieselYellow inline-flex items-center gap-1.5 transition">
-                            <span>Solicitar Auxilio</span>
-                            <i class="fa-solid fa-arrow-right text-xs"></i>
-                        </button>
-                    </div>
-                </div>
+Bitácora por Unidad
+Historial técnico digital por kilometraje u horas.
 
-                <!-- Service 2 -->
-                <div class="diesel-card rounded-2xl p-7 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-center justify-between mb-5">
-                            <div class="w-14 h-14 rounded-xl bg-dieselYellow/15 border border-dieselYellow/40 text-dieselYellow group-hover:bg-dieselYellow group-hover:text-asphalt flex items-center justify-center transition-colors">
-                                <i class="fa-solid fa-laptop-medical text-2xl"></i>
-                            </div>
-                            <span class="text-xs font-mono text-gray-500 font-bold uppercase">02 // DIAGNÓSTICO ECM</span>
-                        </div>
-                        <h3 class="font-display font-black text-2xl uppercase text-white mb-3">
-                            Diagnóstico Electrónico por Escáner (ECM)
-                        </h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-5">
-                            Lectura profunda de códigos de falla activos e inactivos, pruebas de corte de cilindros, revisión de sensores, arneses eléctricos y programación de parámetros en módulos ECM multimarcas.
-                        </p>
-                    </div>
-                    <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-                        <span class="text-xs font-bold text-dieselYellow uppercase tracking-wider">Escáner Pesado OEM</span>
-                        <button onclick="selectServiceAndScroll('Diagnóstico Electrónico por Escáner (ECM)')" class="text-sm font-extrabold text-white hover:text-dieselYellow inline-flex items-center gap-1.5 transition">
-                            <span>Cotizar</span>
-                            <i class="fa-solid fa-arrow-right text-xs"></i>
-                        </button>
-                    </div>
-                </div>
+Garantía Escrita
+Evidencia fotográfica y refacciones certificadas.
 
-                <!-- Service 3 -->
-                <div class="diesel-card rounded-2xl p-7 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-center justify-between mb-5">
-                            <div class="w-14 h-14 rounded-xl bg-dieselYellow/15 border border-dieselYellow/40 text-dieselYellow group-hover:bg-dieselYellow group-hover:text-asphalt flex items-center justify-center transition-colors">
-                                <i class="fa-solid fa-wrench text-2xl"></i>
-                            </div>
-                            <span class="text-xs font-mono text-gray-500 font-bold uppercase">03 // MOTORES DIÉSEL</span>
-                        </div>
-                        <h3 class="font-display font-black text-2xl uppercase text-white mb-3">
-                            Mantenimiento Preventivo y Correctivo de Motores
-                        </h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-5">
-                            Afinaciones mayores, cambio de aceites y filtros, ajuste de motor (Overhaul), inyectores, turbocargadores y tren motriz para plataformas Cummins, Detroit, Caterpillar, Mack, International y Volvo.
-                        </p>
-                    </div>
-                    <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-                        <span class="text-xs font-bold text-dieselYellow uppercase tracking-wider">Cummins • Detroit • Mack</span>
-                        <button onclick="selectServiceAndScroll('Mantenimiento Preventivo y Correctivo de Motores')" class="text-sm font-extrabold text-white hover:text-dieselYellow inline-flex items-center gap-1.5 transition">
-                            <span>Cotizar</span>
-                            <i class="fa-solid fa-arrow-right text-xs"></i>
-                        </button>
-                    </div>
-                </div>
+Solicitar Convenio de Flotilla
+Atención Directa 24/7
 
-                <!-- Service 4 -->
-                <div class="diesel-card rounded-2xl p-7 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-center justify-between mb-5">
-                            <div class="w-14 h-14 rounded-xl bg-dieselYellow/15 border border-dieselYellow/40 text-dieselYellow group-hover:bg-dieselYellow group-hover:text-asphalt flex items-center justify-center transition-colors">
-                                <i class="fa-solid fa-smog text-2xl"></i>
-                            </div>
-                            <span class="text-xs font-mono text-gray-500 font-bold uppercase">04 // POST-TRATAMIENTO</span>
-                        </div>
-                        <h3 class="font-display font-black text-2xl uppercase text-white mb-3">
-                            Sistemas de Emisiones (SCR / Urea / DPF)
-                        </h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-5">
-                            Solución a fallas de pérdida de potencia (derate), regeneración forzada de filtro de partículas (DPF), diagnóstico de dosificadores de Urea (DEF), sensores NOx y mantenimiento de sistemas SCR.
-                        </p>
-                    </div>
-                    <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-                        <span class="text-xs font-bold text-dieselYellow uppercase tracking-wider">SCR • Urea • DPF</span>
-                        <button onclick="selectServiceAndScroll('Sistemas de Emisiones (SCR / Urea / DPF)')" class="text-sm font-extrabold text-white hover:text-dieselYellow inline-flex items-center gap-1.5 transition">
-                            <span>Cotizar</span>
-                            <i class="fa-solid fa-arrow-right text-xs"></i>
-                        </button>
-                    </div>
-                </div>
+Contacto y Rescate Inmediato
+Teléfonos 24/7
++52 55 8707 7746
+Número principal
 
-                <!-- Service 5 -->
-                <div class="diesel-card rounded-2xl p-7 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-center justify-between mb-5">
-                            <div class="w-14 h-14 rounded-xl bg-dieselYellow/15 border border-dieselYellow/40 text-dieselYellow group-hover:bg-dieselYellow group-hover:text-asphalt flex items-center justify-center transition-colors">
-                                <i class="fa-solid fa-compact-disc text-2xl"></i>
-                            </div>
-                            <span class="text-xs font-mono text-gray-500 font-bold uppercase">05 // FRENOS Y AIRE</span>
-                        </div>
-                        <h3 class="font-display font-black text-2xl uppercase text-white mb-3">
-                            Frenos, Suspensión y Sistemas de Aire
-                        </h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-5">
-                            Reparación de fugas de aire, válvulas neumáticas, secadores, cámaras de frenado, ABS, balatas, bolsas de aire, muelles, bujes y componentes de dirección para máxima seguridad en ruta.
-                        </p>
-                    </div>
-                    <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-                        <span class="text-xs font-bold text-dieselYellow uppercase tracking-wider">Seguridad en Carretera</span>
-                        <button onclick="selectServiceAndScroll('Frenos, Suspensión y Sistemas de Aire')" class="text-sm font-extrabold text-white hover:text-dieselYellow inline-flex items-center gap-1.5 transition">
-                            <span>Cotizar</span>
-                            <i class="fa-solid fa-arrow-right text-xs"></i>
-                        </button>
-                    </div>
-                </div>
+56 3434 0560
+WhatsApp Business
 
-                <!-- Direct 24/7 Emergency Call Card -->
-                <div class="rounded-2xl p-7 flex flex-col justify-between bg-gradient-to-br from-dieselYellow to-amber-500 text-asphalt shadow-2xl">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded bg-asphalt text-dieselYellow font-display font-black uppercase text-xs tracking-widest">
-                                Emergencia en Ruta
-                            </span>
-                            <i class="fa-solid fa-phone-volume text-2xl text-asphalt"></i>
-                        </div>
-                        <h3 class="font-display font-black italic text-3xl uppercase leading-tight mb-3">
-                            ¿Tienes una Unidad Detenida Ahora Mismo?
-                        </h3>
-                        <p class="text-asphalt/90 font-semibold text-sm leading-relaxed mb-6">
-                            Comunícate directamente con nuestro despacho de rescate carretero. Operamos las 24 horas del día, los 365 días del año.
-                        </p>
-                    </div>
-                    <div class="space-y-2.5">
-                        <a href="tel:+525587077746" class="w-full flex items-center justify-center gap-2 bg-asphalt hover:bg-carbon text-dieselYellow font-display font-black uppercase tracking-wider py-3.5 px-4 rounded-xl text-xl transition">
-                            <i class="fa-solid fa-phone"></i>
-                            <span>+52 55 8707 7746</span>
-                        </a>
-                        <a href="https://wa.me/525634440560?text=URGENTE%20-%20Moreno%20Diesel,%20tengo%20una%20unidad%20detenida%20y%20necesito%20rescate%20carretero." target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 bg-white/90 hover:bg-white text-asphalt font-display font-black uppercase tracking-wider py-2.5 px-4 rounded-xl text-base transition">
-                            <i class="fa-brands fa-whatsapp text-emerald-700 text-lg"></i>
-                            <span>Enviar Ubicación por WhatsApp</span>
-                        </a>
-                    </div>
-                </div>
+Horario de Atención
+24 horas / 365 días
 
-            </div>
-        </div>
-    </section>
+Lunes a Domingo (incluyendo días festivos)
 
-    <!-- Interactive Quote & Emergency Dispatch Builder -->
-    <section id="cotizador" class="py-20 sm:py-24 bg-industrial-carbon border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-dieselYellow font-display font-bold uppercase tracking-widest text-sm">Despacho y Presupuesto Express</span>
-                <h2 class="font-display font-black italic text-4xl sm:text-5xl uppercase text-white mt-1">
-                    Cotizador Rápido y Solicitud de Rescate
-                </h2>
-                <p class="text-gray-400 mt-3 text-sm sm:text-base">
-                    Selecciona el tipo de unidad y los servicios requeridos. Genera al instante tu orden lista para enviar por WhatsApp al <strong class="text-white">+52 55 8707 7746</strong>.
-                </p>
-            </div>
+Cobertura
+Zona Metropolitana, Estado de México, Autopista México-Querétaro y auxilio en carretera.
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <!-- Configurator Panel -->
-                <div class="lg:col-span-7 diesel-card rounded-2xl p-6 sm:p-8 space-y-7">
-                    <!-- Step 1: Vehicle Type -->
-                    <div>
-                        <label class="block font-display font-bold uppercase text-lg text-white mb-3">
-                            <span class="text-dieselYellow mr-1.5">1.</span> Tipo de Unidad
-                        </label>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="vehicle-selector">
-                            <button type="button" data-vehicle="Tractocamión" class="vehicle-btn p-3.5 rounded-xl border-2 border-dieselYellow bg-dieselYellow/15 text-left transition flex flex-col justify-between h-24">
-                                <i class="fa-solid fa-truck-front text-dieselYellow text-xl"></i>
-                                <span class="font-display font-bold uppercase text-sm text-white leading-tight">Tractocamión</span>
-                            </button>
-                            <button type="button" data-vehicle="Camión Rabón / Torton" class="vehicle-btn p-3.5 rounded-xl border border-white/15 bg-asphalt/80 hover:border-dieselYellow/50 text-left transition flex flex-col justify-between h-24">
-                                <i class="fa-solid fa-truck text-gray-400 text-xl"></i>
-                                <span class="font-display font-bold uppercase text-sm text-gray-200 leading-tight">Camión Rabón / Torton</span>
-                            </button>
-                            <button type="button" data-vehicle="Maquinaria Pesada" class="vehicle-btn p-3.5 rounded-xl border border-white/15 bg-asphalt/80 hover:border-dieselYellow/50 text-left transition flex flex-col justify-between h-24">
-                                <i class="fa-solid fa-tractor text-gray-400 text-xl"></i>
-                                <span class="font-display font-bold uppercase text-sm text-gray-200 leading-tight">Maquinaria Pesada</span>
-                            </button>
-                            <button type="button" data-vehicle="Flotilla" class="vehicle-btn p-3.5 rounded-xl border border-white/15 bg-asphalt/80 hover:border-dieselYellow/50 text-left transition flex flex-col justify-between h-24">
-                                <i class="fa-solid fa-layer-group text-gray-400 text-xl"></i>
-                                <span class="font-display font-bold uppercase text-sm text-gray-200 leading-tight">Flotilla Empresarial</span>
-                            </button>
-                        </div>
-                    </div>
+Director General
 
-                    <!-- Step 2: Services Checklist (Exact 5 Services) -->
-                    <div>
-                        <label class="block font-display font-bold uppercase text-lg text-white mb-3">
-                            <span class="text-dieselYellow mr-1.5">2.</span> Selecciona los Servicios Requeridos
-                        </label>
-                        <div class="space-y-2.5" id="services-checkboxes">
-                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-asphalt/90 border border-white/10 hover:border-dieselYellow/60 cursor-pointer transition">
-                                <input type="checkbox" value="Auxilio Vial & Servicio de Rescate en Carretera" checked class="service-chk w-5 h-5 accent-yellow-400 rounded">
-                                <span class="text-sm font-semibold text-white">Auxilio Vial & Servicio de Rescate en Carretera (24/7)</span>
-                            </label>
-                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-asphalt/90 border border-white/10 hover:border-dieselYellow/60 cursor-pointer transition">
-                                <input type="checkbox" value="Diagnóstico Electrónico por Escáner (ECM)" class="service-chk w-5 h-5 accent-yellow-400 rounded">
-                                <span class="text-sm font-semibold text-gray-200">Diagnóstico Electrónico por Escáner (ECM)</span>
-                            </label>
-                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-asphalt/90 border border-white/10 hover:border-dieselYellow/60 cursor-pointer transition">
-                                <input type="checkbox" value="Mantenimiento Preventivo y Correctivo de Motores" class="service-chk w-5 h-5 accent-yellow-400 rounded">
-                                <span class="text-sm font-semibold text-gray-200">Mantenimiento Preventivo y Correctivo de Motores</span>
-                            </label>
-                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-asphalt/90 border border-white/10 hover:border-dieselYellow/60 cursor-pointer transition">
-                                <input type="checkbox" value="Sistemas de Emisiones (SCR / Urea / DPF)" class="service-chk w-5 h-5 accent-yellow-400 rounded">
-                                <span class="text-sm font-semibold text-gray-200">Sistemas de Emisiones (SCR / Urea / DPF)</span>
-                            </label>
-                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-asphalt/90 border border-white/10 hover:border-dieselYellow/60 cursor-pointer transition">
-                                <input type="checkbox" value="Frenos, Suspensión y Sistemas de Aire" class="service-chk w-5 h-5 accent-yellow-400 rounded">
-                                <span class="text-sm font-semibold text-gray-200">Frenos, Suspensión y Sistemas de Aire</span>
-                            </label>
-                        </div>
-                    </div>
+Víctor Moreno Franco
 
-                    <!-- Step 3: Unit / Location / Symptoms -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label for="quote-brand" class="block font-display font-bold uppercase text-base text-white mb-2">
-                                <span class="text-dieselYellow mr-1">3.</span> Marca / Motor de la Unidad
-                            </label>
-                            <input type="text" id="quote-brand" placeholder="Ej. Mack / Cummins ISX / Detroit DD15 / Freightliner" class="w-full bg-asphalt border border-white/15 focus:border-dieselYellow rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 outline-none">
-                        </div>
-                        <div>
-                            <label for="quote-location" class="block font-display font-bold uppercase text-base text-white mb-2">
-                                <span class="text-dieselYellow mr-1">4.</span> Ubicación o Modalidad
-                            </label>
-                            <input type="text" id="quote-location" placeholder="Ej. Autopista Méx-Qro Km 42 / En Taller" class="w-full bg-asphalt border border-white/15 focus:border-dieselYellow rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 outline-none">
-                        </div>
-                    </div>
+Solicitar Servicio o Rescate
+Moreno Diesel
+MORENO DIESEL
+Director General: Víctor Moreno Franco
 
-                    <div>
-                        <label for="quote-notes" class="block font-display font-bold uppercase text-base text-white mb-2">
-                            <span class="text-dieselYellow mr-1">5.</span> Síntomas o Códigos de Falla
-                        </label>
-                        <input type="text" id="quote-notes" placeholder="Ej. Pérdida de potencia, testigo Check Engine, fuga de aire, no arranca..." class="w-full bg-asphalt border border-white/15 focus:border-dieselYellow rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 outline-none">
-                    </div>
-                </div>
++52 55 8707 7746 56 3434 0560
+“Llegamos hasta donde tú estés para que llegues con bien con los tuyos”
 
-                <!-- Live Summary & Direct WhatsApp Dispatch Card -->
-                <div class="lg:col-span-5 diesel-card rounded-2xl p-6 sm:p-8 border-dieselYellow/50 sticky top-28">
-                    <div class="flex items-center justify-between pb-4 border-b border-white/10">
-                        <div>
-                            <span class="text-xs font-extrabold uppercase tracking-widest text-dieselYellow">Orden Preliminar 24/7</span>
-                            <h3 class="font-display font-black text-2xl uppercase text-white">Resumen de Solicitud</h3>
-                        </div>
-                        <span class="px-3 py-1 rounded-full bg-dieselYellow/15 text-dieselYellow border border-dieselYellow/30 text-xs font-bold uppercase">Respuesta Inmediata</span>
-                    </div>
-
-                    <div class="mt-5 space-y-3.5 text-sm">
-                        <div class="flex justify-between py-2 border-b border-white/10">
-                            <span class="text-gray-400">Tipo de Unidad:</span>
-                            <span id="summary-vehicle" class="font-bold text-white text-right">Tractocamión</span>
-                        </div>
-                        <div class="flex justify-between py-2 border-b border-white/10">
-                            <span class="text-gray-400">Marca / Motor:</span>
-                            <span id="summary-brand" class="font-bold text-white text-right">Por especificar</span>
-                        </div>
-                        <div class="flex justify-between py-2 border-b border-white/10">
-                            <span class="text-gray-400">Ubicación / Modalidad:</span>
-                            <span id="summary-location" class="font-bold text-dieselYellow text-right">Por especificar</span>
-                        </div>
-                        <div class="py-2">
-                            <span class="text-gray-400 block mb-2">Servicios seleccionados:</span>
-                            <ul id="summary-services" class="space-y-1.5 text-gray-200 font-medium">
-                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-dieselYellow text-xs"></i> Auxilio Vial & Servicio de Rescate en Carretera</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="mt-6 space-y-3">
-                        <a id="whatsapp-quote-btn" href="https://wa.me/525587077746" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-display font-black uppercase tracking-wider py-4 px-6 rounded-xl text-xl shadow-lg shadow-emerald-950/50 transition">
-                            <i class="fa-brands fa-whatsapp text-2xl"></i>
-                            <span>Enviar por WhatsApp</span>
-                        </a>
-                        <a href="tel:+525587077746" class="w-full flex items-center justify-center gap-2.5 bg-dieselYellow hover:bg-dieselGold text-asphalt font-display font-black uppercase tracking-wider py-3.5 px-6 rounded-xl text-lg transition">
-                            <i class="fa-solid fa-phone-volume"></i>
-                            <span>Llamar: +52 55 8707 7746</span>
-                        </a>
-                        <button type="button" onclick="transferQuoteToForm()" class="w-full flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-gray-300 border border-white/15 font-display font-bold uppercase tracking-wider py-2.5 px-6 rounded-xl text-sm transition">
-                            <i class="fa-solid fa-file-signature text-dieselYellow"></i>
-                            <span>Completar en Formulario de Cita</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Fleet Maintenance Section -->
-    <section id="flotillas" class="py-20 sm:py-24 bg-carbon border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-6 space-y-6">
-                    <span class="text-dieselYellow font-display font-bold uppercase tracking-widest text-sm">Soporte Empresarial 24/7/365</span>
-                    <h2 class="font-display font-black italic text-4xl sm:text-5xl uppercase text-white leading-tight">
-                        Convenios de Mantenimiento para <span class="text-dieselYellow">Flotillas</span>
-                    </h2>
-                    <p class="text-gray-300 text-base leading-relaxed">
-                        En <strong class="text-white">Moreno Diesel</strong> entendemos que tu ruta es nuestra prioridad. Diseñamos planes de mantenimiento preventivo y atención urgente en carretera para empresas transportistas que buscan disponibilidad máxima de sus unidades.
-                    </p>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                        <div class="p-4 rounded-xl bg-asphalt border border-white/10">
-                            <i class="fa-solid fa-clock text-dieselYellow text-2xl mb-2"></i>
-                            <h3 class="font-display font-bold text-lg uppercase text-white">Disponibilidad Total</h3>
-                            <p class="text-xs sm:text-sm text-gray-400 mt-1">Atención prioritaria las 24 horas, los 365 días del año en taller y ruta.</p>
-                        </div>
-                        <div class="p-4 rounded-xl bg-asphalt border border-white/10">
-                            <i class="fa-solid fa-file-invoice-dollar text-dieselYellow text-2xl mb-2"></i>
-                            <h3 class="font-display font-bold text-lg uppercase text-white">Facturación CFDI</h3>
-                            <p class="text-xs sm:text-sm text-gray-400 mt-1">Facturación inmediata, reportes detallados y opciones de crédito corporativo.</p>
-                        </div>
-                        <div class="p-4 rounded-xl bg-asphalt border border-white/10">
-                            <i class="fa-solid fa-clipboard-check text-dieselYellow text-2xl mb-2"></i>
-                            <h3 class="font-display font-bold text-lg uppercase text-white">Bitácora por Unidad</h3>
-                            <p class="text-xs sm:text-sm text-gray-400 mt-1">Historial técnico digital y control preventivo por kilometraje u horas.</p>
-                        </div>
-                        <div class="p-4 rounded-xl bg-asphalt border border-white/10">
-                            <i class="fa-solid fa-shield-halved text-dieselYellow text-2xl mb-2"></i>
-                            <h3 class="font-display font-bold text-lg uppercase text-white">Garantía Escrita</h3>
-                            <p class="text-xs sm:text-sm text-gray-400 mt-1">Evidencia fotográfica de cada reparación y refacciones certificadas.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Corporate Fleet Card -->
-                <div class="lg:col-span-6">
-                    <div class="diesel-card rounded-2xl p-8 sm:p-10 border-dieselYellow/40">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-dieselYellow text-asphalt font-display font-black uppercase text-xs tracking-wider mb-4">
-                            Alianza Estratégica de Transporte
-                        </div>
-                        <h3 class="font-display font-black text-3xl uppercase text-white mb-4">
-                            Mantén tu Flotilla Siempre en Movimiento
-                        </h3>
-                        <p class="text-gray-300 text-sm sm:text-base mb-6 leading-relaxed">
-                            Evita paros imprevistos y multas por emisiones o fallas mecánicas con nuestro respaldo técnico integral:
-                        </p>
-                        <ul class="space-y-3 text-sm text-gray-200 mb-8">
-                            <li class="flex items-center gap-3">
-                                <span class="w-6 h-6 rounded-full bg-dieselYellow/20 text-dieselYellow flex items-center justify-center shrink-0"><i class="fa-solid fa-check text-xs"></i></span>
-                                <span>Rescate carretero preferencial las 24 horas, todo el año</span>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="w-6 h-6 rounded-full bg-dieselYellow/20 text-dieselYellow flex items-center justify-center shrink-0"><i class="fa-solid fa-check text-xs"></i></span>
-                                <span>Diagnóstico ECM y regeneración DPF/SCR en patio o taller</span>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="w-6 h-6 rounded-full bg-dieselYellow/20 text-dieselYellow flex items-center justify-center shrink-0"><i class="fa-solid fa-check text-xs"></i></span>
-                                <span>Revisión físico-mecánica de frenos, suspensión y sistemas de aire</span>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="w-6 h-6 rounded-full bg-dieselYellow/20 text-dieselYellow flex items-center justify-center shrink-0"><i class="fa-solid fa-check text-xs"></i></span>
-                                <span>Tarifas preferenciales por volumen de unidades</span>
-                            </li>
-                        </ul>
-                        <a href="https://wa.me/525587077746?text=Hola%20Moreno%20Diesel,%20me%20interesa%20un%20convenio%20de%20mantenimiento%20para%20flotilla." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 w-full bg-dieselYellow hover:bg-dieselGold text-asphalt font-display font-black uppercase tracking-wider px-6 py-4 rounded-xl text-lg transition">
-                            <i class="fa-brands fa-whatsapp text-xl"></i>
-                            <span>Solicitar Convenio de Flotilla</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact & 24/7 Dispatch Section -->
-    <section id="contacto" class="py-20 sm:py-24 bg-industrial-carbon">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                
-                <!-- Left Contact Info -->
-                <div class="lg:col-span-5 space-y-6">
-                    <div>
-                        <span class="text-dieselYellow font-display font-bold uppercase tracking-widest text-sm">Atención Directa 24/7</span>
-                        <h2 class="font-display font-black italic text-4xl sm:text-5xl uppercase text-white mt-1">
-                            Contacto y Rescate Inmediato
-                        </h2>
-                        <p class="text-gray-400 mt-3 text-sm sm:text-base leading-relaxed">
-                            Estamos listos para atender tu emergencia en carretera o recibir tu unidad en taller a cualquier hora del día o de la noche.
-                        </p>
-                    </div>
-
-                    <div class="space-y-4">
-                        <!-- Phone & WhatsApp Card -->
-                        <div class="p-5 rounded-xl bg-carbon border border-dieselYellow/50">
-                            <div class="flex items-center gap-4">
-                                <div class="w-12 h-12 rounded-xl bg-dieselYellow text-asphalt flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-phone-volume text-xl"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-display font-bold uppercase text-gray-300 text-sm tracking-wider">Teléfono y WhatsApp 24/7</h3>
-                                    <a href="tel:+525587077746" class="font-display font-black text-2xl sm:text-3xl text-dieselYellow hover:underline">
-                                        +52 55 8707 7746
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Hours Card -->
-                        <div class="p-5 rounded-xl bg-carbon border border-white/10">
-                            <div class="flex items-start gap-4">
-                                <div class="w-12 h-12 rounded-xl bg-dieselYellow/15 text-dieselYellow flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-clock text-xl"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-display font-bold uppercase text-white text-lg">Horario de Atención</h3>
-                                    <p class="text-sm text-gray-300 mt-1">
-                                        <strong class="text-dieselYellow">Abierto las 24 horas, los 365 días del año</strong><br>
-                                        Lunes a Domingo (Incluyendo días festivos)<br>
-                                        Servicio ininterrumpido en Taller y Rescate Carretero.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Coverage Card -->
-                        <div class="p-5 rounded-xl bg-carbon border border-white/10">
-                            <div class="flex items-start gap-4">
-                                <div class="w-12 h-12 rounded-xl bg-dieselYellow/15 text-dieselYellow flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-route text-xl"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-display font-bold uppercase text-white text-lg">Cobertura Operativa</h3>
-                                    <p class="text-sm text-gray-400 mt-1">
-                                        Zona Metropolitana, Estado de México, y auxilio en carretera.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Service Request Form -->
-                <div class="lg:col-span-7">
-                    <div class="diesel-card rounded-2xl p-6 sm:p-10 shadow-2xl border-white/15">
-                        <h3 class="font-display font-black text-2xl sm:text-3xl uppercase text-white mb-2">
-                            Solicitar Servicio o Rescate Carretero
-                        </h3>
-                        <p class="text-gray-400 text-sm mb-6">
-                            Completa los datos de tu unidad y envíalos directamente a nuestro equipo técnico.
-                        </p>
-
-                        <!-- Confirmation Banner -->
-                        <div id="form-confirmation" class="hidden mb-6 p-5 rounded-x
+© 2025 Moreno Diesel. Todos los derechos reservados.
