@@ -1,935 +1,1201 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Moreno Diesel | Rescate Carretero 24/7 y Mecánica Diésel Pesada</title>
-  <meta name="description" content="Moreno Diesel - Rescate carretero 24/7, diagnóstico electrónico ECM, mantenimiento de motores diésel, SCR/DPF y frenos de aire en todo el Estado de México." />
-
-  <!-- Google Fonts: Oswald, Barlow Condensed & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
-
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <style>
-    :root {
-      --amber: #F5B400;
-      --amber-dark: #c99200;
-      --carbon: #1C1F22;
-      --bg-deep: #0F1113;
-      --panel: #16191C;
-      --steel: #7A8288;
-      --chrome: #F2F4F7;
-      --border: #2c3137;
-      --font-display: 'Oswald', sans-serif;
-      --font-sub: 'Barlow Condensed', sans-serif;
-      --font-body: 'Inter', sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--font-body);
-      background-color: var(--bg-deep);
-      color: var(--chrome);
-      line-height: 1.6;
-      background-image:
-        radial-gradient(circle at 20% 20%, rgba(245, 180, 0, 0.05), transparent 40%),
-        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 8px);
-      overflow-x: hidden;
-    }
-
-    body.menu-open {
-      overflow: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Hazard stripe */
-    .hazard-bar {
-      height: 8px;
-      width: 100%;
-      background: repeating-linear-gradient(
-        -45deg,
-        var(--amber),
-        var(--amber) 14px,
-        #111 14px,
-        #111 28px
-      );
-    }
-
-    /* Topbar */
-    .topbar {
-      background: #0a0b0d;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.85rem;
-      color: #d1d5db;
-    }
-
-    .topbar .container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 20px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .topbar a {
-      color: var(--amber);
-      font-weight: 600;
-    }
-
-    /* Navbar */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(15, 17, 19, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 2px solid var(--border);
-    }
-
-    .navbar .container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 76px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand img {
-      width: 52px;
-      height: 52px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 2px solid var(--amber);
-      background: #000;
-    }
-
-    .brand-text strong {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      letter-spacing: 1px;
-      display: block;
-      line-height: 1;
-      color: var(--chrome);
-    }
-
-    .brand-text span {
-      color: var(--amber);
-      font-family: var(--font-sub);
-      font-size: 0.85rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-family: var(--font-sub);
-      font-size: 1.05rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .nav-links a:hover {
-      color: var(--amber);
-    }
-
-    .nav-cta {
-      background: var(--amber);
-      color: #111 !important;
-      padding: 8px 16px;
-      border-radius: 4px;
-      font-weight: 700;
-      transition: background 0.2s;
-    }
-
-    .nav-cta:hover {
-      background: #ffd042;
-    }
-
-    /* Hamburger button */
-    .hamburger {
-      display: none;
-      background: var(--carbon);
-      border: 1px solid var(--amber);
-      color: var(--amber);
-      font-size: 1.4rem;
-      width: 44px;
-      height: 44px;
-      border-radius: 6px;
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-      z-index: 1100;
-    }
-
-    /* Mobile Drawer */
-    .mobile-menu {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 11, 13, 0.98);
-      z-index: 1050;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-      font-family: var(--font-display);
-      font-size: 1.6rem;
-      text-transform: uppercase;
-      transform: translateX(100%);
-      transition: transform 0.3s ease;
-    }
-
-    .mobile-menu.active {
-      transform: translateX(0);
-    }
-
-    .mobile-menu a:hover {
-      color: var(--amber);
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 5px;
-      font-family: var(--font-sub);
-      font-weight: 700;
-      font-size: 1.05rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      border: none;
-      transition: all 0.2s;
-    }
-
-    .btn-primary {
-      background: var(--amber);
-      color: #111;
-      box-shadow: 0 4px 16px rgba(245, 180, 0, 0.25);
-    }
-
-    .btn-primary:hover {
-      background: #ffd042;
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--chrome);
-      border: 1px solid var(--steel);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--amber);
-      color: var(--amber);
-    }
-
-    .btn-whatsapp {
-      background: #25D366;
-      color: #0b141a;
-    }
-
-    .btn-whatsapp:hover {
-      background: #2ee673;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 72px 0 60px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      background: rgba(245, 180, 0, 0.12);
-      border: 1px solid var(--amber);
-      color: var(--amber);
-      font-family: var(--font-sub);
-      font-weight: 700;
-      font-size: 0.9rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      border-radius: 4px;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.6rem, 5vw, 4.2rem);
-      line-height: 1.05;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .hero h1 span {
-      color: var(--amber);
-    }
-
-    .hero-slogan {
-      font-family: var(--font-sub);
-      font-size: 1.4rem;
-      color: var(--amber);
-      font-style: italic;
-      margin-bottom: 16px;
-    }
-
-    .hero p {
-      color: #cbd5e1;
-      max-width: 600px;
-      margin-bottom: 28px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
-    }
-
-    .founder-plate {
-      background: linear-gradient(135deg, #23272b 0%, #14171a 100%);
-      border: 1px solid var(--steel);
-      border-left: 4px solid var(--amber);
-      padding: 16px 20px;
-      border-radius: 6px;
-      max-width: 520px;
-    }
-
-    .founder-plate span {
-      font-family: var(--font-sub);
-      font-size: 0.85rem;
-      letter-spacing: 1.5px;
-      color: var(--amber);
-      text-transform: uppercase;
-      display: block;
-    }
-
-    .founder-plate strong {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      letter-spacing: 0.5px;
-      color: var(--chrome);
-    }
-
-    .founder-plate small {
-      display: block;
-      color: #9ca3af;
-      font-size: 0.9rem;
-    }
-
-    .hero-card {
-      background: var(--carbon);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--amber);
-      border-radius: 10px;
-      padding: 28px;
-      text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
-    }
-
-    .hero-card img {
-      width: 220px;
-      height: 220px;
-      object-fit: contain;
-      margin: 0 auto 18px;
-      border-radius: 50%;
-      border: 3px solid var(--amber);
-      background: #000;
-    }
-
-    .hero-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .hero-card p {
-      font-size: 0.95rem;
-      color: #9ca3af;
-      margin-bottom: 16px;
-    }
-
-    /* Promo Banner */
-    .promo-banner {
-      background: linear-gradient(90deg, #1c1f22 0%, #2a2410 50%, #1c1f22 100%);
-      border-top: 2px solid var(--amber);
-      border-bottom: 2px solid var(--amber);
-      padding: 28px 0;
-    }
-
-    .promo-flex {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .promo-text h2 {
-      font-family: var(--font-display);
-      font-size: 1.9rem;
-      color: var(--amber);
-      text-transform: uppercase;
-    }
-
-    .promo-text p {
-      color: #e5e7eb;
-      font-size: 1rem;
-    }
-
-    .promo-text small {
-      color: #9ca3af;
-      display: block;
-      margin-top: 4px;
-    }
-
-    /* Sections */
-    section {
-      padding: 72px 0;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto 48px;
-    }
-
-    .section-header span {
-      font-family: var(--font-sub);
-      color: var(--amber);
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-size: 0.95rem;
-    }
-
-    .section-header h2 {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      text-transform: uppercase;
-      margin: 6px 0 12px;
-    }
-
-    .section-header p {
-      color: #9ca3af;
-    }
-
-    /* Services */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-    }
-
-    .service-card {
-      background: var(--carbon);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .service-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--amber);
-    }
-
-    .service-num {
-      font-family: var(--font-sub);
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--amber);
-      letter-spacing: 1px;
-      margin-bottom: 10px;
-    }
-
-    .service-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-    }
-
-    .service-card p {
-      color: #cbd5e1;
-      font-size: 0.95rem;
-      margin-bottom: 20px;
-    }
-
-    .service-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-    }
-
-    .service-tag {
-      font-size: 0.8rem;
-      color: var(--steel);
-      font-weight: 600;
-      text-transform: uppercase;
-    }
-
-    /* Quote Builder */
-    .quote-section {
-      background: var(--panel);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .quote-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 32px;
-      align-items: start;
-    }
-
-    .quote-box, .summary-box {
-      background: var(--carbon);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 28px;
-    }
-
-    .summary-box {
-      border-top: 4px solid var(--amber);
-      position: sticky;
-      top: 96px;
-    }
-
-    .form-group {
-      margin-bottom: 18px;
-    }
-
-    .form-group label {
-      display: block;
-      font-family: var(--font-sub);
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--amber);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-      letter-spacing: 0.5px;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 11px 14px;
-      background: #0f1113;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      color: var(--chrome);
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--amber);
-    }
-
-    .checkbox-list {
-      display: grid;
-      gap: 10px;
-    }
-
-    .checkbox-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #0f1113;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      cursor: pointer;
-    }
-
-    .checkbox-item input {
-      accent-color: var(--amber);
-      width: 18px;
-      height: 18px;
-    }
-
-    .summary-list {
-      list-style: none;
-      margin: 14px 0 20px;
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-      font-size: 0.95rem;
-      color: #d1d5db;
-    }
-
-    .summary-list li {
-      margin-bottom: 8px;
-    }
-
-    .summary-list strong {
-      color: var(--chrome);
-    }
-
-    /* Fleet Grid */
-    .fleet-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-      margin-bottom: 32px;
-    }
-
-    .fleet-card {
-      background: var(--carbon);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--amber);
-      border-radius: 6px;
-      padding: 20px;
-    }
-
-    .fleet-card i {
-      font-size: 1.6rem;
-      color: var(--amber);
-      margin-bottom: 10px;
-    }
-
-    .fleet-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .fleet-card p {
-      font-size: 0.9rem;
-      color: #9ca3af;
-    }
-
-    /* Historia, Galería y Reseñas */
-    .history-section {
-      background: var(--panel);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .history-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 32px;
-      align-items: center;
-      margin-bottom: 48px;
-    }
-
-    .history-card {
-      background: var(--carbon);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 28px;
-    }
-
-    .filter-bar {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    .filter-btn {
-      padding: 8px 16px;
-      background: var(--carbon);
-      border: 1px solid var(--border);
-      color: var(--chrome);
-      border-radius: 4px;
-      font-family: var(--font-sub);
-      font-weight: 600;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--amber);
-      color: #111;
-      border-color: var(--amber);
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin-bottom: 48px;
-    }
-
-    .gallery-item {
-      background: var(--carbon);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .gallery-placeholder {
-      height: 180px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: linear-gradient(135deg, #1f2428, #111315);
-      color: var(--amber);
-      font-size: 2rem;
-    }
-
-    .gallery-caption {
-      padding: 14px;
-      font-size: 0.9rem;
-    }
-
-    .gallery-caption strong {
-      display: block;
-      font-family: var(--font-sub);
-      font-size: 1.05rem;
-      color: var(--chrome);
-      text-transform: uppercase;
-    }
-
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .review-card {
-      background: var(--carbon);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-
-    .review-stars {
-      color: var(--amber);
-      font-size: 0.9rem;
-      margin-bottom: 6px;
-    }
-
-    /* Contact */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-    }
-
-    .contact-card {
-      background: var(--carbon);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--amber);
-      border-radius: 8px;
-      padding: 24px;
-    }
-
-    .contact-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      color: var(--amber);
-    }
-
-    .contact-card a {
-      display: block;
-      margin-bottom: 8px;
-      color: var(--chrome);
-      word-break: break-word;
-    }
-
-    .contact-card a:hover {
-      color: var(--amber);
-    }
-
-    .social-links {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-top: 14px;
-    }
-
-    .social-btn {
-      display: inline-flex !important;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      background: #0f1113;
-      border: 1px solid var(--amber);
-      border-radius: 6px;
-      color: var(--chrome) !important;
-      font-family: var(--font-sub);
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      margin-bottom: 0 !important;
-      transition: all 0.2s;
-    }
-
-    .social-btn i {
-      color: var(--amber);
-    }
-
-    .social-btn:hover {
-      background: var(--amber);
-      color: #111 !important;
-    }
-
-    .social-btn:hover i {
-      color: #111;
-    }
-
-    /* Footer */
-    footer {
-      background: #0a0b0d;
-      border-top: 1px solid var(--border);
-      padding: 36px 0;
-      text-align: center;
-      color: #9ca3af;
-      font-size: 0.9rem;
-    }
-
-    /* Floating WhatsApp */
-    .wa-float {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 999;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-    }
-
-    .wa-options {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      background: var(--carbon);
-      border: 1px solid var(--amber);
-      padding: 12px;
-      border-radius: 8px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-    }
-
-    .wa-options.show {
-      display: flex;
-    }
-
-    .wa-options a {
-      font-family: var(--font-sub);
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 8px 12px;
-      background: #0f1113;
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      white-space: nowrap;
-    }
-
-    .wa-options a:hover {
-      background: #25D366;
-      color: #111;
-    }
-
-    .wa-toggle {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: #25D366;
-      color: #fff;
-      border: none;
-      font-size: 1.9rem;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-      .nav-links {
-        display: none;
-      }
-      .hamburger {
-        display: flex;
-      }
-      .hero-grid,
-      .quote-grid,
-      .history-grid,
-      .reviews-grid {
-        grid-template-columns: 1fr;
-      }
-      .summary-box {
-        position: static;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moreno Diesel | Servicios Integrales en Mecánica Diésel & Rescate 24/7</title>
+    <meta name="description" content="Moreno Diesel: Auxilio vial 24/7, rescate carretero, diagnóstico ECM, motores diésel, sistemas SCR/DPF y frenos neumáticos en todo el Estado de México. Fundado por Víctor Moreno Franco.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Oswald (títulos), Barlow Condensed (subtítulos/nav/etiquetas) e Inter (cuerpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        amberDiesel: '#F5B400',
+                        amberGlow: '#FFCA28',
+                        carbonDark: '#1C1F22',
+                        deepBlack: '#0F1113',
+                        steelMetal: '#7A8288',
+                        chromeWhite: '#F2F4F7',
+                    },
+                    fontFamily: {
+                        oswald: ['Oswald', 'sans-serif'],
+                        barlow: ['Barlow Condensed', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Textura sutil de fibra de carbono oscura */
+        .bg-carbon {
+            background-color: #0F1113;
+            background-image:
+                linear-gradient(45deg, #16191c 25%, transparent 25%),
+                linear-gradient(-45deg, #16191c 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #16191c 75%),
+                linear-gradient(-45deg, transparent 75%, #16191c 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+        }
+
+        /* Franjas de advertencia industrial ámbar/negro */
+        .hazard-stripe {
+            background: repeating-linear-gradient(
+                -45deg,
+                #F5B400,
+                #F5B400 12px,
+                #141619 12px,
+                #141619 24px
+            );
+        }
+
+        /* Placa metálica biselada con tornillos decorativos en las esquinas */
+        .metal-card {
+            position: relative;
+            background: linear-gradient(145deg, #22262a 0%, #15181b 100%);
+            border: 1px solid #3a4149;
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .metal-card:hover {
+            border-color: rgba(245, 180, 0, 0.65);
+            box-shadow: 0 14px 36px -8px rgba(245, 180, 0, 0.16), inset 0 1px 0 rgba(245, 180, 0, 0.25);
+        }
+
+        .metal-bolt {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #b7bec4, #3d4349 70%);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 1px 2px rgba(0,0,0,0.9);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .amber-border-glow {
+            box-shadow: 0 0 24px rgba(245, 180, 0, 0.22);
+        }
+
+        /* Botón principal industrial ámbar */
+        .btn-amber {
+            background: linear-gradient(180deg, #FFCA28 0%, #F5B400 100%);
+            color: #0F1113;
+            box-shadow: 0 4px 16px rgba(245, 180, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+
+        .btn-amber:hover {
+            background: linear-gradient(180deg, #ffd452 0%, #f5b400 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px rgba(245, 180, 0, 0.5);
+        }
+
+        /* Transición suave para el menú hamburguesa */
+        #mobile-menu {
+            transition: max-height 0.32s ease, opacity 0.28s ease;
+        }
+        #mobile-menu.closed {
+            max-height: 0;
+            opacity: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 85vh;
+            opacity: 1;
+            pointer-events: auto;
+            overflow-y: auto;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0F1113; }
+        ::-webkit-scrollbar-thumb { background: #3a4149; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F5B400; }
+    </style>
 </head>
-<body>
-  <div class="hazard-bar"></div>
+<body class="bg-carbon text-chromeWhite font-inter antialiased selection:bg-amberDiesel selection:text-deepBlack overflow-x-hidden">
 
-  <!-- Topbar -->
-  <div class="topbar">
-    <div class="container">
-      <span><i class="fa-solid fa-
+    <!-- 1. BARRA SUPERIOR DE ALERTA 24/7 -->
+    <div class="bg-deepBlack border-b border-amberDiesel/40 relative z-50">
+        <div class="hazard-stripe h-1 w-full"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-barlow tracking-wider uppercase">
+            <div class="flex items-center gap-2 text-amberDiesel font-bold">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amberDiesel opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amberDiesel"></span>
+                </span>
+                <span>RESCATE CARRETERO 24/7 • TODO EL ESTADO DE MÉXICO</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-chromeWhite/90">
+                <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel%20(Business),%20solicito%20informaci%C3%B3n." target="_blank" rel="noopener" class="hover:text-green-400 transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-green-400"></i> Business: <strong>+52 56 3444 0560</strong>
+                </a>
+                <a href="tel:+525587077746" class="hover:text-amberDiesel transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-phone text-amberDiesel"></i> 24/7: <strong>+52 55 8707 7746</strong>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. NAVBAR FIJO CON LOGOTIPO 7785.png Y MENÚ HAMBURGUESA CORREGIDO -->
+    <header class="sticky top-0 z-40 bg-carbonDark/95 backdrop-blur-md border-b border-white/10 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo principal (7785.png) -->
+                <a href="#inicio" class="flex items-center gap-3 group flex-shrink-0">
+                    <img src="7785.png"
+                         onerror="this.onerror=null;this.src='https://placehold.co/96x96/0F1113/F5B400?text=MD';"
+                         alt="Logotipo Moreno Diesel"
+                         class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-amberDiesel shadow-md group-hover:scale-105 transition bg-deepBlack">
+                    <div class="leading-none">
+                        <span class="font-oswald text-xl sm:text-2xl font-bold tracking-tight text-chromeWhite block">
+                            MORENO <span class="text-amberDiesel">DIESEL</span>
+                        </span>
+                        <span class="font-barlow text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-steelMetal font-semibold block">
+                            Servicios Especializados 24/7
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Navegación Escritorio -->
+                <nav class="hidden xl:flex items-center gap-5 font-barlow uppercase font-semibold tracking-wider text-base">
+                    <a href="#inicio" class="text-chromeWhite hover:text-amberDiesel transition">Inicio</a>
+                    <a href="#promocion" class="text-amberDiesel hover:text-amberGlow transition flex items-center gap-1">
+                        <i class="fa-solid fa-fire text-xs"></i> Promo $3,000
+                    </a>
+                    <a href="#servicios" class="text-chromeWhite hover:text-amberDiesel transition">Servicios</a>
+                    <a href="#historia-galeria" class="text-chromeWhite hover:text-amberDiesel transition">Nosotros / Galería y Reseñas</a>
+                    <a href="#cotizador" class="text-chromeWhite hover:text-amberDiesel transition">Cotizador</a>
+                    <a href="#flotillas" class="text-chromeWhite hover:text-amberDiesel transition">Flotillas</a>
+                    <a href="#contacto" class="text-chromeWhite hover:text-amberDiesel transition">Contacto</a>
+                </nav>
+
+                <!-- Botones CTA Escritorio -->
+                <div class="hidden sm:flex items-center gap-2.5">
+                    <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel,%20quisiera%20cotizar%20un%20servicio." target="_blank" rel="noopener"
+                       class="px-3.5 py-2 rounded-lg bg-green-600/20 border border-green-500/40 text-green-300 hover:bg-green-600 hover:text-white font-barlow font-bold uppercase tracking-wider text-sm transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>56 3444 0560</span>
+                    </a>
+                    <a href="tel:+525587077746"
+                       class="btn-amber px-4 py-2 rounded-lg font-oswald font-bold uppercase tracking-wider text-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span>55 8707 7746</span>
+                    </a>
+                </div>
+
+                <!-- Botón Menú Hamburguesa Móvil -->
+                <button type="button"
+                        id="mobile-menu-btn"
+                        aria-label="Abrir menú de navegación"
+                        aria-expanded="false"
+                        aria-controls="mobile-menu"
+                        class="xl:hidden p-3 rounded-lg bg-deepBlack border-2 border-amberDiesel/60 text-amberDiesel hover:bg-amberDiesel hover:text-deepBlack transition focus:outline-none focus:ring-2 focus:ring-amberDiesel">
+                    <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Panel Deslizante Menú Móvil -->
+        <div id="mobile-menu" class="closed xl:hidden bg-deepBlack border-t border-white/10 shadow-2xl">
+            <div class="px-4 pt-3 pb-6 space-y-2">
+                <a href="#inicio" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Inicio</a>
+                <a href="#promocion" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg text-amberDiesel bg-amberDiesel/10 border border-amberDiesel/30 transition">
+                    <i class="fa-solid fa-fire mr-2"></i>Promoción Preventivo $3,000 MXN
+                </a>
+                <a href="#servicios" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Nuestros Servicios (5)</a>
+                <a href="#historia-galeria" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Nosotros / Galería y Reseñas</a>
+                <a href="#cotizador" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Cotizador Express</a>
+                <a href="#flotillas" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Flotillas Empresariales</a>
+                <a href="#contacto" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Contacto y Redes</a>
+
+                <div class="pt-4 mt-2 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel,%20solicito%20informaci%C3%B3n." target="_blank" rel="noopener"
+                       class="w-full py-3 rounded-lg bg-green-600 text-white font-oswald uppercase tracking-wider text-center flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Business: +52 56 3444 0560
+                    </a>
+                    <a href="tel:+525587077746"
+                       class="w-full btn-amber py-3 rounded-lg font-oswald uppercase tracking-wider text-center flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i> Rescate 24/7: +52 55 8707 7746
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. HERO SECTION -->
+    <section id="inicio" class="relative overflow-hidden py-14 sm:py-20 lg:py-24 border-b border-white/10">
+        <!-- Destellos industriales ámbar -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-amberDiesel/15 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-0 right-0 w-[30rem] h-[30rem] bg-amberDiesel/10 rounded-full blur-[140px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Columna Izquierda -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amberDiesel/10 border border-amberDiesel/40 text-amberDiesel font-barlow uppercase font-bold tracking-widest text-sm mb-5">
+                        <i class="fa-solid fa-bolt"></i> Atención a Particulares y Flotillas • Facturamos (CFDI)
+                    </div>
+
+                    <h1 class="font-oswald text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-none text-chromeWhite mb-3">
+                        MORENO <span class="text-amberDiesel drop-shadow-[0_0_25px_rgba(245,180,0,0.35)]">DIESEL</span>
+                    </h1>
+                    <p class="font-barlow text-lg sm:text-xl text-chromeWhite/90 font-semibold uppercase tracking-wider mb-4">
+                        Servicios Integrales en Mecánica Diésel &amp; Diagnóstico Electrónico
+                    </p>
+
+                    <p class="font-oswald text-xl sm:text-2xl text-amberDiesel uppercase tracking-wide mb-2">
+                        “Minimizamos el tiempo muerto de tus unidades”
+                    </p>
+                    <p class="font-barlow text-base sm:text-lg text-steelMetal font-semibold uppercase tracking-wider mb-6">
+                        Soluciones diésel, confianza en cada kilómetro.
+                    </p>
+
+                    <p class="text-chromeWhite/85 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        Servicio móvil, a domicilio y de <strong class="text-white">rescate carretero 24/7</strong> en <strong class="text-amberDiesel">todo el Estado de México</strong>. Diagnóstico electrónico por escáner (<strong class="text-white">ECM</strong>), mantenimiento de motores, sistemas <strong class="text-white">SCR/Urea/DPF</strong> y frenos neumáticos.
+                    </p>
+
+                    <!-- Botones CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-6">
+                        <a href="https://wa.me/525587077746?text=URGENTE%20-%20Hola%20Moreno%20Diesel,%20solicito%20auxilio%20vial%20inmediato%2024/7." target="_blank" rel="noopener"
+                           class="w-full sm:w-auto btn-amber px-7 py-4 rounded-xl font-oswald text-lg font-bold uppercase tracking-wider transition flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-truck-pickup text-xl"></i>
+                            <span>Auxilio Inmediato 24/7</span>
+                        </a>
+                        <a href="#historia-galeria"
+                           class="w-full sm:w-auto px-7 py-4 rounded-xl bg-carbonDark border-2 border-steelMetal/60 hover:border-amberDiesel text-chromeWhite hover:text-amberDiesel font-oswald text-lg font-bold uppercase tracking-wider transition flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-images text-xl"></i>
+                            <span>Fotos, Reseñas e Historia</span>
+                        </a>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-sm font-barlow uppercase tracking-wider text-steelMetal">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-clock text-amberDiesel"></i> 24 Horas / 365 Días</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-amberDiesel"></i> Todo el Estado de México</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-file-invoice text-amberDiesel"></i> Facturación CFDI</span>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Logotipo 7785.png + Placa Metálica de Víctor Moreno Franco -->
+                <div class="lg:col-span-5">
+                    <div class="metal-card rounded-2xl overflow-hidden amber-border-glow">
+                        <span class="metal-bolt top-3 left-3"></span>
+                        <span class="metal-bolt top-3 right-3"></span>
+                        <span class="metal-bolt bottom-3 left-3"></span>
+                        <span class="metal-bolt bottom-3 right-3"></span>
+                        <div class="hazard-stripe h-2 w-full"></div>
+
+                        <div class="p-6 sm:p-7">
+                            <!-- Logo 7785.png protagonista -->
+                            <div class="flex justify-center mb-5">
+                                <img src="7785.png"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/240x240/0F1113/F5B400?text=MORENO+DIESEL';"
+                                     alt="Logotipo Oficial Moreno Diesel Servicios Especializados"
+                                     class="w-44 h-44 sm:w-52 sm:h-52 object-contain rounded-2xl border border-amberDiesel/40 bg-deepBlack p-2 shadow-2xl">
+                            </div>
+
+                            <!-- Placa Fundador / Líder -->
+                            <div class="bg-deepBlack/90 border border-amberDiesel/45 rounded-xl p-4 mb-5 text-center">
+                                <span class="inline-block px-3 py-0.5 rounded bg-amberDiesel/15 border border-amberDiesel/40 text-amberDiesel font-barlow text-xs font-bold uppercase tracking-widest mb-1.5">
+                                    Fundador • Técnico Especialista
+                                </span>
+                                <h2 class="font-oswald text-2xl sm:text-3xl font-bold uppercase text-chromeWhite leading-tight">
+                                    Víctor Moreno Franco
+                                </h2>
+                                <p class="font-barlow text-sm text-steelMetal uppercase font-semibold tracking-wider mt-0.5">
+                                    Director General &amp; Líder de Rescates Carreteros
+                                </p>
+                            </div>
+
+                            <!-- Botones Rápidos de Contacto -->
+                            <div class="grid grid-cols-1 gap-2.5">
+                                <a href="https://wa.me/525634440560?text=Hola%20V%C3%ADctor%20Moreno,%20te%20escribo%20a%20WhatsApp%20Business." target="_blank" rel="noopener"
+                                   class="flex items-center justify-between px-4 py-3 rounded-xl bg-carbonDark border border-white/10 hover:border-green-500/60 transition group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-brands fa-whatsapp text-green-400 text-2xl"></i>
+                                        <div class="text-left">
+                                            <span class="block text-[11px] font-barlow uppercase tracking-wider text-steelMetal">WhatsApp Business</span>
+                                            <span class="font-oswald text-lg text-chromeWhite group-hover:text-green-400 transition">+52 56 3444 0560</span>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-steelMetal group-hover:text-green-400"></i>
+                                </a>
+
+                                <a href="tel:+525587077746"
+                                   class="flex items-center justify-between px-4 py-3 rounded-xl bg-carbonDark border border-white/10 hover:border-amberDiesel/60 transition group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-solid fa-phone-volume text-amberDiesel text-xl"></i>
+                                        <div class="text-left">
+                                            <span class="block text-[11px] font-barlow uppercase tracking-wider text-steelMetal">WhatsApp / Teléfono 24/7</span>
+                                            <span class="font-oswald text-lg text-chromeWhite group-hover:text-amberDiesel transition">+52 55 8707 7746</span>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-phone text-steelMetal group-hover:text-amberDiesel"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="hazard-stripe h-2 w-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. BANNER PROMOCIONAL $3,000 MXN -->
+    <section id="promocion" class="py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="metal-card rounded-2xl overflow-hidden border-2 border-amberDiesel bg-gradient-to-r from-[#1c1f22] via-[#262011] to-[#1c1f22] shadow-[0_0_40px_rgba(245,180,0,0.2)]">
+                <div class="hazard-stripe h-3 w-full"></div>
+                <div class="p-6 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <div class="text-center lg:text-left max-w-2xl">
+                        <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amberDiesel text-deepBlack font-oswald text-sm font-bold uppercase tracking-wider mb-3">
+                            <i class="fa-solid fa-fire"></i> ¡PROMOCIÓN ESPECIAL POR TIEMPO LIMITADO!
+                        </span>
+                        <h2 class="font-oswald text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-chromeWhite leading-tight mb-3">
+                            Servicio Preventivo por solo <span class="text-amberDiesel">$3,000 MXN</span> por unidad
+                        </h2>
+                        <p class="text-chromeWhite/90 text-base sm:text-lg mb-4">
+                            Mecánica diésel especializada para camiones y equipo pesado. Evita fallas inesperadas en carretera y reduce tiempos muertos.
+                        </p>
+                        <div class="inline-flex items-start gap-2.5 text-left bg-deepBlack/85 border border-amberDiesel/35 rounded-xl p-3.5 text-sm text-chromeWhite/85">
+                            <i class="fa-solid fa-triangle-exclamation text-amberDiesel text-lg mt-0.5 flex-shrink-0"></i>
+                            <p>
+                                <strong class="text-amberDiesel">Importante:</strong> Incluye únicamente mano de obra especializada. Refacciones y servicios en patio se cotizan por separado. <strong class="text-white">¡Servicio a domicilio en todo el Estado de México!</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center lg:items-end gap-3 flex-shrink-0 w-full sm:w-auto">
+                        <div class="text-center lg:text-right">
+                            <span class="block font-barlow uppercase tracking-widest text-steelMetal text-sm">Agenda hoy mismo</span>
+                            <span class="font-oswald text-4xl font-bold text-amberDiesel">$3,000 <span class="text-xl text-chromeWhite">MXN</span></span>
+                        </div>
+                        <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel,%20me%20interesa%20agendar%20la%20PROMOCI%C3%93N%20del%20Servicio%20Preventivo%20por%20%243,000%20MXN." target="_blank" rel="noopener"
+                           class="w-full sm:w-auto px-7 py-4 rounded-xl bg-green-600 hover:bg-green-500 text-white font-oswald text-lg font-bold uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>Agendar por WhatsApp Business</span>
+                        </a>
+                        <span class="text-xs font-barlow uppercase tracking-wider text-steelMetal">
+                            Business: <strong class="text-chromeWhite">+52 56 3444 0560</strong> • 24/7: <strong class="text-chromeWhite">+52 55 8707 7746</strong>
+                        </span>
+                    </div>
+                </div>
+                <div class="hazard-stripe h-3 w-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. NUESTROS SERVICIOS (5 EXACTOS DE LA TARJETA) -->
+    <section id="servicios" class="py-16 sm:py-20 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="font-barlow uppercase tracking-[0.25em] text-amberDiesel font-bold text-sm">Nuestros Servicios</span>
+                <h2 class="font-oswald text-4xl sm:text-5xl font-bold uppercase text-chromeWhite mt-2 mb-3">
+                    5 Especialidades en Mecánica Diésel Pesada
+                </h2>
+                <p class="text-steelMetal text-base sm:text-lg">
+                    Atención a Particulares y Flotillas • Facturamos (CFDI). Haz clic en cualquier servicio para agregarlo al cotizador en tiempo real.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1 -->
+                <div class="metal-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition group">
+                    <span class="metal-bolt top-3 left-3"></span><span class="metal-bolt top-3 right-3"></span>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-barlow font-bold text-amberDiesel text-sm tracking-widest uppercase">01 // RESCATE 24/7</span>
+                            <div class="w-12 h-12 rounded-xl bg-deepBlack border border-amberDiesel/40 flex items-center justify-center group-hover:bg-amberDiesel group-hover:text-deepBlack text-amberDiesel transition">
+                                <i class="fa-solid fa-truck-pickup text-xl"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-oswald text-2xl font-bold uppercase text-chromeWhite mb-2">
+                            Auxilio Vial &amp; Servicio de Rescate en Carretera (24/7)
+                        </h3>
+                        <p class="text-chromeWhite/75 text-sm leading-relaxed mb-6">
+                            Atención de emergencias las 24 horas en carretera, autopistas y patios en todo el Estado de México con unidad móvil equipada para reactivar tu camión.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs font-barlow uppercase font-bold text-amberDiesel tracking-wider">24/7 / 365 Días</span>
+                        <button type="button" onclick="selectServiceAndScroll('svc-rescate')" class="btn-amber px-4 py-2 rounded-lg font-oswald text-sm font-bold uppercase tracking-wider transition">
+                            Solicitar Auxilio
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2 -->
+                <div class="metal-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition group">
+                    <span class="metal-bolt top-3 left-3"></span><span class="metal-bolt top-3 right-3"></span>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-barlow font-bold text-amberDiesel text-sm tracking-widest uppercase">02 // DIAGNÓSTICO ECM</span>
+                            <div class="w-12 h-12 rounded-xl bg-deepBlack border border-amberDiesel/40 flex items-center justify-center group-hover:bg-amberDiesel group-hover:text-deepBlack text-amberDiesel transition">
+                                <i class="fa-solid fa-laptop-code text-xl"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-oswald text-2xl font-bold uppercase text-chromeWhite mb-2">
+                            Diagnóstico Electrónico por Escáner (ECM)
+                        </h3>
+                        <p class="text-chromeWhite/75 text-sm leading-relaxed mb-6">
+                            Lectura profunda de códigos de falla, pruebas de corte de cilindros, revisión de sensores, arneses eléctricos y programación en módulos ECM multimarcas.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs font-barlow uppercase font-bold text-steelMetal tracking-wider">Escáner Pesado OEM</span>
+                        <button type="button" onclick="selectServiceAndScroll('svc-ecm')" class="px-4 py-2 rounded-lg bg-deepBlack border border-amberDiesel/60 text-amberDiesel hover:bg-amberDiesel hover:text-deepBlack font-oswald text-sm font-bold uppercase tracking-wider transition">
+                            Cotizar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3 -->
+                <div class="metal-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition group">
+                    <span class="metal-bolt top-3 left-3"></span><span class="metal-bolt top-3 right-3"></span>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-barlow font-bold text-amberDiesel text-sm tracking-widest uppercase">03 // MOTORES DIÉSEL</span>
+                            <div class="w-12 h-12 rounded-xl bg-deepBlack border border-amberDiesel/40 flex items-center justify-center group-hover:bg-amberDiesel group-hover:text-deepBlack text-amberDiesel transition">
+                                <i class="fa-solid fa-gears text-xl"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-oswald text-2xl font-bold uppercase text-chromeWhite mb-2">
+                            Mantenimiento Preventivo y Correctivo de Motores
+                        </h3>
+                        <p class="text-chromeWhite/75 text-sm leading-relaxed mb-6">
+                            Afinaciones, aceites, filtros, inyectores, turbos y ajustes mayores para Cummins, Detroit, Caterpillar, Mack, International y Volvo.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs font-barlow uppercase font-bold text-steelMetal tracking-wider">Cummins • Detroit • Mack</span>
+                        <button type="button" onclick="selectServiceAndScroll('svc-motores')" class="px-4 py-2 rounded-lg bg-deepBlack border border-amberDiesel/60 text-amberDiesel hover:bg-amberDiesel hover:text-deepBlack font-oswald text-sm font-bold uppercase tracking-wider transition">
+                            Cotizar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 -->
+                <div class="metal-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition group">
+                    <span class="metal-bolt top-3 left-3"></span><span class="metal-bolt top-3 right-3"></span>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-barlow font-bold text-amberDiesel text-sm tracking-widest uppercase">04 // POST-TRATAMIENTO</span>
+                            <div class="w-12 h-12 rounded-xl bg-deepBlack border border-amberDiesel/40 flex items-center justify-center group-hover:bg-amberDiesel group-hover:text-deepBlack text-amberDiesel transition">
+                                <i class="fa-solid fa-smog text-xl"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-oswald text-2xl font-bold uppercase text-chromeWhite mb-2">
+                            Sistemas de Emisiones (SCR / Urea / DPF)
+                        </h3>
+                        <p class="text-chromeWhite/75 text-sm leading-relaxed mb-6">
+                            Solución a pérdida de potencia (derate), regeneración forzada DPF, diagnóstico de dosificadores de Urea (DEF), sensores NOx y sistemas SCR.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs font-barlow uppercase font-bold text-steelMetal tracking-wider">SCR • Urea • DPF</span>
+                        <button type="button" onclick="selectServiceAndScroll('svc-emisiones')" class="px-4 py-2 rounded-lg bg-deepBlack border border-amberDiesel/60 text-amberDiesel hover:bg-amberDiesel hover:text-deepBlack font-oswald text-sm font-bold uppercase tracking-wider transition">
+                            Cotizar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5 -->
+                <div class="metal-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition group md:col-span-2 lg:col-span-2">
+                    <span class="metal-bolt top-3 left-3"></span><span class="metal-bolt top-3 right-3"></span>
+                    <div class="flex flex-col lg:flex-row lg:items-center gap-6 h-full justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-barlow font-bold text-amberDiesel text-sm tracking-widest uppercase">05 // FRENOS Y AIRE</span>
+                                <div class="w-12 h-12 rounded-xl bg-deepBlack border border-amberDiesel/40 flex items-center justify-center group-hover:bg-amberDiesel group-hover:text-deepBlack text-amberDiesel transition">
+                                    <i class="fa-solid fa-gauge-high text-xl"></i>
+                                </div>
+                            </div>
+                            <h3 class="font-oswald text-2xl font-bold uppercase text-chromeWhite mb-2">
+                                Frenos, Suspensión y Sistemas de Aire
+                            </h3>
+                            <p class="text-chromeWhite/75 text-sm leading-relaxed max-w-2xl">
+                                Reparación de fugas de aire, válvulas neumáticas, secadores, cámaras de frenado, ABS, balatas, bolsas de aire, muelles, bujes y dirección para máxima seguridad.
+                            </p>
+                        </div>
+                        <div class="pt-4 lg:pt-0 lg:pl-6 lg:border-l border-t lg:border-t-0 border-white/10 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-4 flex-shrink-0">
+                            <span class="text-xs font-barlow uppercase font-bold text-steelMetal tracking-wider">Seguridad en Ruta</span>
+                            <button type="button" onclick="selectServiceAndScroll('svc-frenos')" class="px-6 py-3 rounded-lg bg-deepBlack border border-amberDiesel/60 text-amberDiesel hover:bg-amberDiesel hover:text-deepBlack font-oswald text-sm font-bold uppercase tracking-wider transition">
+                                Cotizar Frenos &amp; Aire
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. NUEVA SECCIÓN: NOSOTROS / HISTORIA, GALERÍA Y RESEÑAS (#historia-galeria) -->
+    <section id="historia-galeria" class="py-16 sm:py-24 bg-deepBlack/80 border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="font-barlow uppercase tracking-[0.25em] text-amberDiesel font-bold text-sm">Conócenos a Fondo</span>
+                <h2 class="font-oswald text-4xl sm:text-5xl font-bold uppercase text-chromeWhite mt-2 mb-3">
+                    Nosotros, Galería y Reseñas
+                </h2>
+                <p class="text-steelMetal text-base sm:text-lg">
+                    La historia detrás de <strong class="text-white">Moreno Diesel</strong>, evidencia de nuestro trabajo en ruta y la opinión real de quienes confían sus unidades en nosotros.
+                </p>
+            </div>
+
+            <!-- Historia del Equipo y Fundador -->
+            <div class="metal-card rounded-2xl p-6 sm:p-10 mb-14 border-amberDiesel/40">
+                <span class="metal-bolt top-3 left-3"></span><span class="metal-bolt top-3 right-3"></span>
+                <span class="metal-bolt bottom-3 left-3"></span><span class="metal-bolt bottom-3 right-3"></span>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-4 text-center">
+                        <div class="w-40 h-40 mx-auto rounded-2xl bg-deepBlack border-2 border-amberDiesel p-2 shadow-xl mb-4">
+                            <img src="7785.png"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/200x200/0F1113/F5B400?text=VMF';"
+                                 alt="Moreno Diesel Fundador"
+                                 class="w-full h-full object-contain rounded-xl">
+                        </div>
+                        <h3 class="font-oswald text-2xl font-bold uppercase text-chromeWhite">Víctor Moreno Franco</h3>
+                        <p class="font-barlow uppercase tracking-wider text-amberDiesel font-semibold text-sm">Fundador &amp; Técnico Especialista</p>
+                    </div>
+                    <div class="lg:col-span-8 space-y-4">
+                        <span class="inline-block px-3 py-1 rounded bg-amberDiesel/15 border border-amberDiesel/40 text-amberDiesel font-barlow uppercase font-bold text-xs tracking-widest">
+                            Nuestra Historia
+                        </span>
+                        <h3 class="font-oswald text-3xl font-bold uppercase text-chromeWhite">
+                            Pasión por la Mecánica Diésel y Compromiso en Cada Kilómetro
+                        </h3>
+                        <p class="text-chromeWhite/85 leading-relaxed">
+                            <strong>Moreno Diesel</strong> nació bajo el liderazgo y la experiencia de <strong>Víctor Moreno Franco</strong> con una misión muy clara: <em>“Minimizar el tiempo muerto de tus unidades”</em>. Al ver la urgencia que enfrentan los operadores y empresas transportistas cuando un tractocamión o maquinaria se detiene en plena carretera, decidimos equipar una unidad de rescate móvil capaz de llegar rápido a cualquier punto del Estado de México.
+                        </p>
+                        <p class="text-chromeWhite/80 leading-relaxed">
+                            Hoy combinamos experiencia mecánica tradicional con tecnología de escáner electrónico (ECM) y diagnóstico en sistemas SCR/Urea/DPF. Por el momento operamos en modalidad <strong>100% móvil, a domicilio y de rescate carretero</strong> en todo el Estado de México, brindando atención honesta, directa y con facturación CFDI.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galería Visual con Filtros -->
+            <div class="mb-16">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="font-oswald text-3xl font-bold uppercase text-chromeWhite">Galería del Equipo y Rescates</h3>
+                        <p class="text-steelMetal text-sm">Filtra por categoría para explorar nuestras especialidades en acción.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="gallery-filters">
+                        <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-lg bg-amberDiesel text-deepBlack font-barlow uppercase font-bold text-sm transition">Todos</button>
+                        <button type="button" data-filter="rescate" class="filter-btn px-4 py-2 rounded-lg bg-carbonDark border border-white/15 text-chromeWhite hover:border-amberDiesel font-barlow uppercase font-bold text-sm transition">Rescates</button>
+                        <button type="button" data-filter="ecm" class="filter-btn px-4 py-2 rounded-lg bg-carbonDark border border-white/15 text-chromeWhite hover:border-amberDiesel font-barlow uppercase font-bold text-sm transition">ECM / Motores</button>
+                        <button type="button" data-filter="frenos" class="filter-btn px-4 py-2 rounded-lg bg-carbonDark border border-white/15 text-chromeWhite hover:border-amberDiesel font-barlow uppercase font-bold text-sm transition">Frenos / SCR</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="gallery-grid">
+                    <div class="gallery-item metal-card rounded-xl overflow-hidden group cursor-pointer" data-category="rescate">
+                        <div class="aspect-[4/3] bg-deepBlack relative overflow-hidden">
+                            <img src="https://placehold.co/600x450/1C1F22/F5B400?text=Unidad+de+Rescate+24/7" alt="Unidad de rescate nocturno" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-deepBlack/90 border border-amberDiesel/50 text-amberDiesel font-barlow text-xs font-bold uppercase">Rescate</span>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-oswald text-lg font-bold uppercase text-chromeWhite">Auxilio Vial Nocturno</h4>
+                            <p class="text-steelMetal text-xs mt-1">Atención de emergencia en carretera con unidad móvil equipada.</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item metal-card rounded-xl overflow-hidden group cursor-pointer" data-category="ecm">
+                        <div class="aspect-[4/3] bg-deepBlack relative overflow-hidden">
+                            <img src="https://placehold.co/600x450/1C1F22/F5B400?text=Diagnostico+Escaner+ECM" alt="Diagnóstico electrónico ECM" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-deepBlack/90 border border-amberDiesel/50 text-amberDiesel font-barlow text-xs font-bold uppercase">ECM</span>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-oswald text-lg font-bold uppercase text-chromeWhite">Diagnóstico Electrónico</h4>
+                            <p class="text-steelMetal text-xs mt-1">Lectura de códigos y calibración en sitio para tractocamiones.</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item metal-card rounded-xl overflow-hidden group cursor-pointer" data-category="frenos">
+                        <div class="aspect-[4/3] bg-deepBlack relative overflow-hidden">
+                            <img src="https://placehold.co/600x450/1C1F22/F5B400?text=Regeneracion+DPF+SCR" alt="Sistema de emisiones DPF SCR" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-deepBlack/90 border border-amberDiesel/50 text-amberDiesel font-barlow text-xs font-bold uppercase">SCR / DPF</span>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-oswald text-lg font-bold uppercase text-chromeWhite">Emisiones y Frenos de Aire</h4>
+                            <p class="text-steelMetal text-xs mt-1">Reparación de fugas neumáticas y sistemas post-tratamiento.</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item metal-card rounded-xl overflow-hidden group cursor-pointer" data-category="ecm">
+                        <div class="aspect-[4/3] bg-deepBlack relative overflow-hidden">
+                            <img src="https://placehold.co/600x450/1C1F22/F5B400?text=Servicio+Preventivo+$3,000" alt="Mantenimiento preventivo a domicilio" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-deepBlack/90 border border-amberDiesel/50 text-amberDiesel font-barlow text-xs font-bold uppercase">Motores</span>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-oswald text-lg font-bold uppercase text-chromeWhite">Preventivo a Domicilio</h4>
+                            <p class="text-steelMetal text-xs mt-1">Mano de obra especializada en patio de clientes y flotillas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reseñas y Formulario Dinámico -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Lista de Comentarios -->
+                <div class="lg:col-span-7 space-y-4">
+                    <h3 class="font-oswald text-3xl font-bold uppercase text-chromeWhite mb-2">Comentarios y Reseñas de Clientes</h3>
+                    <div id="reviews-list" class="space-y-4">
+                        <div class="metal-card rounded-xl p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div>
+                                    <h4 class="font-oswald text-lg uppercase text-chromeWhite">Roberto Hernández</h4>
+                                    <span class="text-xs font-barlow uppercase tracking-wider text-steelMetal">Operador de Tractocamión • Autopista Méx-Qro</span>
+                                </div>
+                                <div class="text-amberDiesel text-sm">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-chromeWhite/85 text-sm leading-relaxed">
+                                “Me quedé parado en la madrugada por una falla de aire y código de motor. Víctor llegó rapidísimo con la camioneta negra, escaneó la unidad y nos sacó del apuro en menos de dos horas. Excelente servicio 24/7.”
+                            </p>
+                        </div>
+
+                        <div class="metal-card rounded-xl p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div>
+                                    <h4 class="font-oswald text-lg uppercase text-chromeWhite">Transportes del Valle S.A.</h4>
+                                    <span class="text-xs font-barlow uppercase tracking-wider text-steelMetal">Flotilla • Tultitlán, Edo. Méx.</span>
+                                </div>
+                                <div class="text-amberDiesel text-sm">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-chromeWhite/85 text-sm leading-relaxed">
+                                “Muy recomendables para mantenimiento preventivo en patio. Aprovechamos la promoción de $3,000 de mano de obra y todo impecable, además nos facturan rápido y sin complicaciones.”
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario para dejar nueva reseña -->
+                <div class="lg:col-span-5 metal-card rounded-2xl p-6 border-amberDiesel/40">
+                    <span class="metal-bolt top-3 left-3"></span><span class="metal-bolt top-3 right-3"></span>
+                    <h3 class="font-oswald text-2xl font-bold uppercase text-amberDiesel mb-1">Deja tu Reseña</h3>
+                    <p class="text-steelMetal text-sm mb-4">¿Ya usaste nuestros servicios? Cuéntanos tu experiencia.</p>
+
+                    <form id="review-form" class="space-y-4">
+                        <div>
+                            <label for="rev-name" class="block font-barlow uppercase font-bold text-xs tracking-wider text-chromeWhite mb-1">Nombre o Empresa</label>
+                            <input type="text" id="rev-name" required placeholder="Ej. Carlos Gómez / Fletes MX"
+                                   class="w-full px-3.5 py-2.5 rounded-lg bg-deepBlack border border-white/15 focus:border-amberDiesel focus:outline-none text-chromeWhite text-sm">
+                        </div>
+                        <div>
+                            <label for="rev-rating" class="block font-barlow uppercase font-bold text-xs tracking-wider text-chromeWhite mb-1">Calificación</label>
+                            <select id="rev-rating" class="w-full px-3.5 py-2.5 rounded-lg bg-deepBlack border border-white/15 focus:border-amberDiesel focus:outline-none text-amberDiesel font-bold text-sm">
+                                <option value="5">★★★★★ (5/5 - Excelente)</option>
+                                <option value="4">★★★★☆ (4/5 - Muy Bueno)</option>
+                                <option value="3">★★★☆☆ (3/5 - Bueno)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="rev-comment" class="block font-barlow uppercase font-bold text-xs tracking-wider text-chromeWhite mb-1">Comentario</label>
+                            <textarea id="rev-comment" rows="3" required placeholder="Escribe tu experiencia con Moreno Diesel..."
+                                      class="w-full px-3.5 py-2.5 rounded-lg bg-deepBlack border border-white/15 focus:border-amberDiesel focus:outline-none text-chromeWhite text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="w-full btn-amber py-3 rounded-lg font-oswald text-base font-bold uppercase tracking-wider transition">
+                            Publicar Reseña
+                        </button>
+                        <p id="rev-feedback" class="hidden text-center text-green-400 text-xs font-barlow uppercase font-bold tracking-wider">
+                            ¡Gracias! Tu reseña ha sido publicada.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. COTIZADOR INTERACTIVO EN TIEMPO REAL -->
+    <section id="cotizador" class="py-16 sm:py-24 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="font-barlow uppercase tracking-[0.25em] text-amberDiesel font-bold text-sm">Despacho y Presupuesto Express</span>
+                <h2 class="font-oswald text-4xl sm:text-5xl font-bold uppercase text-chromeWhite mt-2 mb-3">
+                    Cotizador Rápido y Solicitud de Rescate
+                </h2>
+                <p class="text-steelMetal text-base sm:text-lg">
+                    Arma tu orden y envíala en un clic a <strong class="text-white">WhatsApp Business (+52 56 3444 0560)</strong> o <strong class="text-white">Rescate 24/7 (+52 55 8707 7746)</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Formulario -->
+                <div class="lg:col-span-7 metal-card rounded-2xl p-6 sm:p-8 space-y-6">
+                    <div>
+                        <label class="block font-oswald text-lg uppercase text-amberDiesel mb-3">1. Tipo de Unidad</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="unit-type-group">
+                            <button type="button" data-unit="Tractocamión" class="unit-btn active px-3 py-3 rounded-xl border-2 border-amberDiesel bg-amberDiesel/15 text-chromeWhite font-barlow uppercase font-bold text-sm transition">
+                                <i class="fa-solid fa-truck-front block text-xl mb-1 text-amberDiesel"></i> Tractocamión
+                            </button>
+                            <button type="button" data-unit="Rabón / Torton" class="unit-btn px-3 py-3 rounded-xl border-2 border-white/10 bg-deepBlack text-steelMetal hover:border-amberDiesel/50 hover:text-chromeWhite font-barlow uppercase font-bold text-sm transition">
+                                <i class="fa-solid fa-truck block text-xl mb-1"></i> Rabón / Torton
+                            </button>
+                            <button type="button" data-unit="Maquinaria Pesada" class="unit-btn px-3 py-3 rounded-xl border-2 border-white/10 bg-deepBlack text-steelMetal hover:border-amberDiesel/50 hover:text-chromeWhite font-barlow uppercase font-bold text-sm transition">
+                                <i class="fa-solid fa-tractor block text-xl mb-1"></i> Maquinaria
+                            </button>
+                            <button type="button" data-unit="Flotilla Empresarial" class="unit-btn px-3 py-3 rounded-xl border-2 border-white/10 bg-deepBlack text-steelMetal hover:border-amberDiesel/50 hover:text-chromeWhite font-barlow uppercase font-bold text-sm transition">
+                                <i class="fa-solid fa-truck-moving block text-xl mb-1"></i> Flotilla
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-oswald text-lg uppercase text-amberDiesel mb-3">2. Selecciona los Servicios Requeridos</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-deepBlack border border-white/10 hover:border-amberDiesel/50 cursor-pointer transition">
+                                <input type="checkbox" id="svc-rescate" value="Auxilio Vial & Servicio de Rescate en Carretera (24/7)" class="svc-check w-5 h-5 accent-amberDiesel" checked>
+                                <span class="text-sm font-medium text-chromeWhite">Auxilio Vial &amp; Servicio de Rescate en Carretera (24/7)</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-deepBlack border border-white/10 hover:border-amberDiesel/50 cursor-pointer transition">
+                                <input type="checkbox" id="svc-ecm" value="Diagnóstico Electrónico por Escáner (ECM)" class="svc-check w-5 h-5 accent-amberDiesel">
+                                <span class="text-sm font-medium text-chromeWhite">Diagnóstico Electrónico por Escáner (ECM)</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-deepBlack border border-white/10 hover:border-amberDiesel/50 cursor-pointer transition">
+                                <input type="checkbox" id="svc-motores" value="Mantenimiento Preventivo y Correctivo de Motores" class="svc-check w-5 h-5 accent-amberDiesel">
+                                <span class="text-sm font-medium text-chromeWhite">Mantenimiento Preventivo y Correctivo de Motores</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-deepBlack border border-white/10 hover:border-amberDiesel/50 cursor-pointer transition">
+                                <input type="checkbox" id="svc-emisiones" value="Sistemas de Emisiones (SCR / Urea / DPF)" class="svc-check w-5 h-5 accent-amberDiesel">
+                                <span class="text-sm font-medium text-chromeWhite">Sistemas de Emisiones (SCR / Urea / DPF)</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-deepBlack border border-white/10 hover:border-amberDiesel/50 cursor-pointer transition">
+                                <input type="checkbox" id="svc-frenos" value="Frenos, Suspensión y Sistemas de Aire" class="svc-check w-5 h-5 accent-amberDiesel">
+                                <span class="text-sm font-medium text-chromeWhite">Frenos, Suspensión y Sistemas de Aire</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="input-marca" class="block font-oswald text-lg uppercase text-amberDiesel mb-2">3. Marca / Motor</label>
+                            <input type="text" id="input-marca" placeholder="Ej. Kenworth Cummins ISX, Mack..."
+                                   class="w-full px-4 py-3 rounded-xl bg-deepBlack border border-white/15 focus:border-amberDiesel focus:outline-none text-chromeWhite text-sm">
+                        </div>
+                        <div>
+                            <label for="input-ubicacion" class="block font-oswald text-lg uppercase text-amberDiesel mb-2">4. Ubicación (Edo. Méx.)</label>
+                            <input type="text" id="input-ubicacion" placeholder="Ej. Tultitlán, Caseta Tepotzotlán..."
+                                   class="w-full px-4 py-3 rounded-xl bg-deepBlack border border-white/15 focus:border-amberDiesel focus:outline-none text-chromeWhite text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="input-sintomas" class="block font-oswald text-lg uppercase text-amberDiesel mb-2">5. Síntomas o Fallas</label>
+                        <textarea id="input-sintomas" rows="3" placeholder="Describe brevemente la falla o códigos de escáner..."
+                                  class="w-full px-4 py-3 rounded-xl bg-deepBlack border border-white/15 focus:border-amberDiesel focus:outline-none text-chromeWhite text-sm"></textarea>
+                    </div>
+                </div>
+
+                <!-- Resumen en Tiempo Real -->
+                <div class="lg:col-span-5 lg:sticky lg:top-28">
+                    <div class="metal-card rounded-2xl overflow-hidden border-amberDiesel/50 amber-border-glow">
+                        <div class="hazard-stripe h-2 w-full"></div>
+                        <div class="p-6 sm:p-7">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                                <div>
+                                    <span class="font-barlow text-xs uppercase tracking-[0.2em] text-amberDiesel font-bold block">Orden Preliminar 24/7</span>
+                                    <h3 class="font-oswald text-2xl font-bold uppercase text-chromeWhite">Resumen de Solicitud</h3>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-green-600/20 border border-green-500/40 text-green-400 text-xs font-barlow font-bold uppercase">En vivo</span>
+                            </div>
+
+                            <div class="space-y-3 text-sm mb-6">
+                                <div class="flex justify-between border-b border-white/5 pb-2">
+                                    <span class="text-steelMetal font-barlow uppercase font-semibold">Unidad:</span>
+                                    <span id="summary-unit" class="text-chromeWhite font-bold">Tractocamión</span>
+                                </div>
+                                <div class="flex justify-between border-b border-white/5 pb-2">
+                                    <span class="text-steelMetal font-barlow uppercase font-semibold">Marca / Motor:</span>
+                                    <span id="summary-marca" class="text-chromeWhite font-semibold">Por especificar</span>
+                                </div>
+                                <div class="flex justify-between border-b border-white/5 pb-2">
+                                    <span class="text-steelMetal font-barlow uppercase font-semibold">Ubicación:</span>
+                                    <span id="summary-ubicacion" class="text-chromeWhite font-semibold">Estado de México</span>
+                                </div>
+                                <div>
+                                    <span class="text-steelMetal font-barlow uppercase font-semibold block mb-1.5">Servicios:</span>
+                                    <ul id="summary-services" class="space-y-1 text-chromeWhite/90 bg-deepBlack/80 p-3 rounded-xl border border-white/10 text-xs"></ul>
+                                </div>
+                                <div id="summary-sintomas-wrap" class="hidden">
+                                    <span class="text-steelMetal font-barlow uppercase font-semibold block mb-1">Falla reportada:</span>
+                                    <p id="summary-sintomas" class="text-chromeWhite/85 bg-deepBlack/80 p-3 rounded-xl border border-white/10 text-xs italic"></p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2.5">
+                                <a id="btn-wa-business" href="#" target="_blank" rel="noopener"
+                                   class="w-full py-3.5 px-4 rounded-xl bg-green-600 hover:bg-green-500 text-white font-oswald text-base font-bold uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-lg">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    <span>Enviar a Business (+52 56 3444 0560)</span>
+                                </a>
+                                <a id="btn-wa-normal" href="#" target="_blank" rel="noopener"
+                                   class="w-full py-3.5 px-4 rounded-xl bg-carbonDark border-2 border-green-500/50 hover:bg-green-600/20 text-green-300 font-oswald text-base font-bold uppercase tracking-wider transition flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    <span>Enviar a 24/7 (+52 55 8707 7746)</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FLOTILLAS EMPRESARIALES -->
+    <section id="flotillas" class="py-16 sm:py-20 bg-deepBlack/70 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="metal-card rounded-2xl p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-8 border-amberDiesel/40">
+                <div class="flex-1">
+                    <span class="font-barlow uppercase tracking-widest text-amberDiesel font-bold text-sm">Soporte Empresarial • Facturamos CFDI</span>
+                    <h2 class="font-oswald text-3xl sm:text-4xl font-bold uppercase text-chromeWhite mt-1 mb-4">
+                        Convenios de Mantenimiento para Flotillas
+                    </h2>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-chromeWhite/90 text-sm sm:text-base">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-amberDiesel mt-1"></i> Rescate carretero preferencial 24/7 en todo Edo. Méx.</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-amberDiesel mt-1"></i> Diagnóstico ECM y regeneración DPF/SCR en patio</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-amberDiesel mt-1"></i> Revisión de frenos, suspensión y sistemas de aire</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-amberDiesel mt-1"></i> Bitácora técnica digital y facturación inmediata</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel,%20me%20interesa%20un%20convenio%20para%20flotilla." target="_blank" rel="noopener"
+                   class="w-full sm:w-auto btn-amber px-8 py-4 rounded-xl font-oswald text-lg font-bold uppercase tracking-wider transition flex items-center justify-center gap-3 flex-shrink-0">
+                    <i class="fa-solid fa-handshake text-xl"></i>
+                    <span>Solicitar Convenio</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. CONTACTO, COBERTURA (SIN DIRECCIÓN FÍSICA), CORREOS, REDES Y FOOTER -->
+    <footer id="contacto" class="bg-deepBlack pt-16 pb-10 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <!-- Columna 1: Marca & Cobertura -->
+                <div class="metal-card rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="7785.png"
+                             onerror="this.onerror=null;this.src='https://placehold.co/64x64/0F1113/F5B400?text=MD';"
+                             alt="Logo Moreno Diesel Footer"
+                             class="w-12 h-12 rounded-full border border-amberDiesel object-cover bg-carbonDark">
+                        <div>
+                            <span class="font-oswald text-xl font-bold uppercase text-chromeWhite block">MORENO <span class="text-amberDiesel">DIESEL</span></span>
+                            <span class="font-barlow text-xs uppercase text-steelMetal">Víctor Moreno Franco</span>
+                        </div>
+                    </div>
+                    <p class="text-xs font-barlow uppercase tracking-wider text-amberDiesel font-bold mb-1">
+                        <i class="fa-solid fa-truck-fast mr-1"></i> Servicio Móvil y en Carretera
+                    </p>
+                    <p class="text-chromeWhite/80 text-sm leading-relaxed">
+                        Por el momento <strong>no contamos con dirección física de taller</strong>; operamos a domicilio y en rescate carretero en <strong>todo el Estado de México</strong>.
+                    </p>
+                </div>
+
+                <!-- Columna 2: Teléfonos y WhatsApp -->
+                <div class="metal-card rounded-2xl p-6">
+                    <h3 class="font-oswald text-lg font-bold uppercase text-amberDiesel mb-3">Teléfonos &amp; WhatsApp</h3>
+                    <div class="space-y-3 text-sm">
+                        <a href="https://wa.me/525634440560" target="_blank" rel="noopener" class="block hover:text-green-400 transition">
+                            <span class="block text-[11px] font-barlow uppercase text-steelMetal">WhatsApp Business</span>
+                            <span class="font-oswald text-lg text-chromeWhite flex items-center gap-2"><i class="fa-brands fa-whatsapp text-green-400"></i> +52 56 3444 0560</span>
+                        </a>
+                        <a href="tel:+525587077746" class="block hover:text-amberDiesel transition">
+                            <span class="block text-[11px] font-barlow uppercase text-steelMetal">WhatsApp / Llamadas 24/7</span>
+                            <span class="font-oswald text-lg text-chromeWhite flex items-center gap-2"><i class="fa-solid fa-phone text-amberDiesel"></i> +52 55 8707 7746</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna 3: Los 3 Correos Electrónicos -->
+                <div class="metal-card rounded-2xl p-6">
+                    <h3 class="font-oswald text-lg font-bold uppercase text-amberDiesel mb-3">Correos Electrónicos</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>
+                            <a href="mailto:vic_tlaloc@hotmail.com" class="flex items-center gap-2 text-chromeWhite/90 hover:text-amberDiesel transition break-all">
+                                <i class="fa-solid fa-envelope text-amberDiesel flex-shrink-0"></i>
+                                <span>vic_tlaloc@hotmail.com</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:adnilmtzchz@gmail.com" class="flex items-center gap-2 text-chromeWhite/90 hover:text-amberDiesel transition break-all">
+                                <i class="fa-solid fa-envelope text-amberDiesel flex-shrink-0"></i>
+                                <span>adnilmtzchz@gmail.com</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:rescatesmorenodiesel@gmail.com" class="flex items-center gap-2 text-chromeWhite/90 hover:text-amberDiesel transition break-all">
+                                <i class="fa-solid fa-envelope text-amberDiesel flex-shrink-0"></i>
+                                <span>rescatesmorenodiesel@gmail.com</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Columna 4: Redes Sociales -->
+                <div class="metal-card rounded-2xl p-6">
+                    <h3 class="font-oswald text-lg font-bold uppercase text-amberDiesel mb-3">Redes Sociales</h3>
+                    <p class="text-steelMetal text-xs mb-4">Síguenos para ver rescates, consejos diésel y promociones.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook Moreno Diesel"
+                           class="w-11 h-11 rounded-xl bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center transition shadow-lg">
+                            <i class="fa-brands fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram Moreno Diesel"
+                           class="w-11 h-11 rounded-xl bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 text-white flex items-center justify-center transition hover:opacity-90">
+                            <i class="fa-brands fa-instagram text-xl"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok Moreno Diesel"
+                           class="w-11 h-11 rounded-xl bg-carbonDark border border-white/20 hover:border-amberDiesel text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-tiktok text-lg"></i>
+                        </a>
+                        <a href="https://wa.me/525634440560" target="_blank" rel="noopener" aria-label="WhatsApp Moreno Diesel"
+                           class="w-11 h-11 rounded-xl bg-green-600 hover:bg-green-500 text-white flex items-center justify-center transition shadow-lg">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-barlow uppercase tracking-wider text-steelMetal">
+                <span>© <span id="current-year">2026</span> Moreno Diesel • Todo el Estado de México</span>
+                <span>“Minimizamos el tiempo muerto de tus unidades”</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP CON SELECTOR RÁPIDO -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2">
+        <div id="wa-float-menu" class="hidden flex-col gap-2 mb-1">
+            <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel%20(Business),%20solicito%20informaci%C3%B3n." target="_blank" rel="noopener"
+               class="flex items-center gap-2.5 bg-deepBlack border border-green-500/60 hover:bg-green-600 text-white px-4 py-2.5 rounded-xl shadow-2xl transition text-sm font-barlow uppercase font-bold tracking-wider">
+                <i class="fa-brands fa-whatsapp text-green-400 text-lg"></i>
+                <span>Business: 56 3444 0560</span>
+            </a>
+            <a href="https://wa.me/525587077746?text=URGENTE%20-%20Moreno%20Diesel,%20necesito%20rescate%2024/7." target="_blank" rel="noopener"
+               class="flex items-center gap-2.5 bg-deepBlack border border-amberDiesel hover:bg-amberDiesel hover:text-deepBlack text-amberDiesel px-4 py-2.5 rounded-xl shadow-2xl transition text-sm font-barlow uppercase font-bold tracking-wider">
+                <i class="fa-solid fa-truck-pickup text-base"></i>
+                <span>Rescate 24/7: 55 8707 7746</span>
+            </a>
+        </div>
+        <button type="button" id="wa-float-toggle" aria-label="Abrir opciones de WhatsApp"
+                class="flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white px-4 py-3.5 rounded-full shadow-[0_6px_25px_rgba(22,163,74,0.55)] border-2 border-white/25 transition transform hover:scale-105">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+            <span class="font-oswald uppercase tracking-wider text-sm hidden sm:inline pr-1">WhatsApp 24/7</span>
+        </button>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        /* 1. MENÚ HAMBURGUESA CORREGIDO */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function setMenuState(open) {
+            if (open) {
+                mobileMenu.classList.remove('closed');
+                mobileMenu.classList.add('open');
+                mobileMenuIcon.classList.remove('fa-bars');
+                mobileMenuIcon.classList.add('fa-xmark');
+                mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileMenu.classList.remove('open');
+                mobileMenu.classList.add('closed');
+                mobileMenuIcon.classList.remove('fa-xmark');
+                mobileMenuIcon.classList.add('fa-bars');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isCurrentlyOpen = mobileMenu.classList.contains('open');
+            setMenuState(!isCurrentlyOpen);
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => setMenuState(false));
+        });
+
+        /* 2. SELECTOR FLOTANTE WHATSAPP */
+        const waFloatToggle = document.getElementById('wa-float-toggle');
+        const waFloatMenu = document.getElementById('wa-float-menu');
+        waFloatToggle.addEventListener('click', () => {
+            waFloatMenu.classList.toggle('hidden');
+            waFloatMenu.classList.toggle('flex');
+        });
+
+        /* 3. FILTROS DE GALERÍA */
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-amberDiesel', 'text-deepBlack');
+                    b.classList.add('bg-carbonDark', 'border', 'border-white/15', 'text-chromeWhite');
+                });
+                btn.classList.add('bg-amberDiesel', 'text-deepBlack');
+                btn.classList.remove('bg-carbonDark', 'border', 'border-white/15', 'text-chromeWhite');
+
+                galleryItems.forEach(item => {
+                    const cat = item.getAttribute('data-category');
+                    item.style.display = (filter === 'all' || cat === filter) ? 'block' : 'none';
+                });
+            });
+        });
+
+        /* 4. RESEÑAS DINÁMICAS */
+        const reviewForm = document.getElementById('review-form');
+        const reviewsList = document.getElementById('reviews-list');
+        const revFeedback = document.getElementById('rev-feedback');
+
+        reviewForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('rev-name').value.trim();
+            const rating = parseInt(document.getElementById('rev-rating').value, 10);
+            const comment = document.getElementById('rev-comment').value.trim();
+            if (!name || !comment) return;
+
+            let starsHtml = '';
+            for (let i = 0; i < 5; i++) {
+                starsHtml += i < rating
+                    ? '<i class="fa-solid fa-star"></i>'
+                    : '<i class="fa-regular fa-star text-steelMetal"></i>';
+            }
+
+            const card = document.createElement('div');
+            card.className = 'metal-card rounded-xl p-5 border-amberDiesel/50';
+            card.innerHTML = `
+                <div class="flex items-center justify-between mb-2">
+                    <div>
+                        <h4 class="font-oswald text-lg uppercase text-chromeWhite">${name.replace(/</g, '&lt;')}</h4>
+                        <span class="text-xs font-barlow uppercase tracking-wider text-amberDiesel">Reseña Reciente • Cliente Moreno Diesel</span>
+                    </div>
+                    <div class="text-amberDiesel text-sm">${starsHtml}</div>
+                </div>
+                <p class="text-chromeWhite/85 text-sm leading-relaxed">“${comment.replace(/</g, '&lt;')}”</p>
+            `;
+            reviewsList.prepend(card);
+            reviewForm.reset();
+            revFeedback.classList.remove('hidden');
+            setTimeout(() => revFeedback.classList.add('hidden'), 3500);
+        });
+
+        /* 5. COTIZADOR INTERACTIVO EN TIEMPO REAL */
+        let selectedUnit = 'Tractocamión';
+        const unitBtns = document.querySelectorAll('.unit-btn');
+        const serviceChecks = document.querySelectorAll('.svc-check');
+        const inputMarca = document.getElementById('input-marca');
+        const inputUbicacion = document.getElementById('input-ubicacion');
+        const inputSintomas = document.getElementById('input-sintomas');
+
+        const summaryUnit = document.getElementById('summary-unit');
+        const summaryMarca = document.getElementById('summary-marca');
+        const summaryUbicacion = document.getElementById('summary-ubicacion');
+        const summaryServices = document.getElementById('summary-services');
+        const summarySintomasWrap = document.getElementById('summary-sintomas-wrap');
+        const summarySintomas = document.getElementById('summary-sintomas');
+        const btnWaBusiness = document.getElementById('btn-wa-business');
+        const btnWaNormal = document.getElementById('btn-wa-normal');
+
+        unitBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                unitBtns.forEach(b => {
+                    b.classList.remove('active', 'border-amberDiesel', 'bg-amberDiesel/15', 'text-chromeWhite');
+                    b.classList.add('border-white/10', 'bg-deepBlack', 'text-steelMetal');
+                    const icon = b.querySelector('i');
+                    if (icon) icon.classList.remove('text-amberDiesel');
+                });
+                btn.classList.add('active', 'border-amberDiesel', 'bg-amberDiesel/15', 'text-chromeWhite');
+                btn.classList.remove('border-white/10', 'bg-deepBlack', 'text-steelMetal');
+                const icon = btn.querySelector('i');
+                if (icon) icon.classList.add('text-amberDiesel');
+                selectedUnit = btn.getAttribute('data-unit');
+                updateQuoteSummary();
+            });
+        });
+
+        function updateQuoteSummary() {
+            const marcaVal = inputMarca.value.trim() || 'Por especificar';
+            const ubicacionVal = inputUbicacion.value.trim() || 'Estado de México';
+            const sintomasVal = inputSintomas.value.trim();
+
+            summaryUnit.textContent = selectedUnit;
+            summaryMarca.textContent = marcaVal;
+            summaryUbicacion.textContent = ubicacionVal;
+
+            const chosenServices = Array.from(serviceChecks).filter(ch => ch.checked).map(ch => ch.value);
+            summaryServices.innerHTML = '';
+            if (chosenServices.length === 0) {
+                summaryServices.innerHTML = '<li class="text-steelMetal italic">Ningún servicio seleccionado</li>';
+            } else {
+                chosenServices.forEach(svc => {
+                    const li = document.createElement('li');
+                    li.className = 'flex items-start gap-2';
+                    li.innerHTML = `<i class="fa-solid fa-check text-amberDiesel mt-0.5"></i><span>${svc}</span>`;
+                    summaryServices.appendChild(li);
+                });
+            }
+
+            if (sintomasVal) {
+                summarySintomasWrap.classList.remove('hidden');
+                summarySintomas.textContent = sintomasVal;
+            } else {
+                summarySintomasWrap.classList.add('hidden');
+            }
+
+            let msg = `Hola *Moreno Diesel*, solicito cotización / auxilio con estos datos:\n\n`;
+            msg += `*Unidad:* ${selectedUnit}\n`;
+            msg += `*Marca / Motor:* ${marcaVal}\n`;
+            msg += `*Ubicación:* ${ubicacionVal}\n`;
+            msg += `*Servicios:*\n`;
+            msg += chosenServices.length ? chosenServices.map(s => `- ${s}`).join('\n') : '- Por definir';
+            if (sintomasVal) msg += `\n\n*Falla / Síntomas:* ${sintomasVal}`;
+
+            const encoded = encodeURIComponent(msg);
+            btnWaBusiness.href = `https://wa.me/525634440560?text=${encoded}`;
+            btnWaNormal.href = `https://wa.me/525587077746?text=${encoded}`;
+        }
+
+        serviceChecks.forEach(ch => ch.addEventListener('change', updateQuoteSummary));
+        inputMarca.addEventListener('input', updateQuoteSummary);
+        inputUbicacion.addEventListener('input', updateQuoteSummary);
+        inputSintomas.addEventListener('input', updateQuoteSummary);
+
+        function selectServiceAndScroll(id) {
+            const cb = document.getElementById(id);
+            if (cb) { cb.checked = true; updateQuoteSummary(); }
+            const sec = document.getElementById('cotizador');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        updateQuoteSummary();
+    </script>
+</body>
+</html>
